@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IndiaClan — Chitranshu Gupta</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#060404;--bg2:#0c0806;--card:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.07);--border-o:rgba(255,107,0,0.25);
+  --orange:#FF6B00;--orange2:#FF9500;--orange3:#FFB347;
+  --green:#4ade80;--red:#ff4d4d;--blue:#60a5fa;--yellow:#fbbf24;
+  --text:#f0ece8;--muted:#7a6e66;--white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(6,4,4,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);}
+.nav-logo span{background:linear-gradient(135deg,var(--orange),var(--orange3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-back{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;}
+.nav-back:hover{color:var(--orange2);}
+
+/* HERO */
+.hero{min-height:65vh;display:flex;align-items:center;padding:9rem 3rem 5rem;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 65% 55% at 50% 40%,rgba(251,191,36,0.07) 0%,rgba(255,107,0,0.06) 50%,transparent 75%);}
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,107,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,0.03) 1px,transparent 1px);
+  background-size:55px 55px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:2;}
+.badge{display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);
+  color:var(--yellow);padding:.4rem 1rem;border-radius:100px;
+  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:700;letter-spacing:-.04em;line-height:.95;color:var(--white);margin-bottom:.8rem;}
+h1 .grad{background:linear-gradient(135deg,var(--orange),var(--orange3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1rem;color:var(--yellow);font-weight:600;letter-spacing:.04em;margin-bottom:1.2rem;}
+.hero-desc{color:var(--muted);line-height:1.8;font-size:.95rem;max-width:640px;margin-bottom:2rem;}
+.hero-desc strong{color:var(--text);}
+.meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;}
+.meta-item{display:flex;flex-direction:column;gap:.2rem;}
+.meta-lbl{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.meta-val{font-size:.85rem;font-weight:500;color:var(--text);}
+
+/* KEY STATS */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3rem;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:1.25rem;text-align:center;backdrop-filter:blur(12px);transition:all .3s;}
+.stat-box:hover{border-color:var(--border-o);transform:translateY(-2px);}
+.stat-v{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;
+  background:linear-gradient(135deg,var(--orange2),var(--orange3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem;}
+
+/* COMMONS */
+.wrap{max-width:1100px;margin:0 auto;padding:5rem 3rem;}
+.slabel{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--orange2);margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem;}
+.slabel::before{content:'';width:20px;height:1px;background:var(--orange);}
+.stitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem;}
+.ssub{color:var(--muted);font-size:.95rem;line-height:1.75;max-width:640px;margin-bottom:3rem;}
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(255,107,0,.2),transparent);}
+
+/* CARDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;
+  backdrop-filter:blur(12px);transition:all .3s;position:relative;overflow:hidden;}
+.card:hover{border-color:var(--border-o);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.35);}
+.card-top{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--orange3));}
+
+/* TABLE */
+.t-wrap{border:1px solid var(--border);border-radius:14px;overflow:hidden;backdrop-filter:blur(12px);margin-bottom:2rem;}
+.pm-table{width:100%;border-collapse:collapse;font-size:.88rem;}
+.pm-table th{text-align:left;padding:.85rem 1.2rem;background:rgba(255,107,0,.06);
+  color:var(--orange2);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:1px solid var(--border-o);}
+.pm-table td{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);color:var(--text);line-height:1.6;vertical-align:top;}
+.pm-table tr:last-child td{border-bottom:none;}
+.pm-table tr:hover td{background:rgba(255,107,0,.03);}
+
+/* INSIGHT BOX */
+.insight{background:rgba(255,107,0,.05);border:1px solid var(--border-o);border-radius:14px;padding:1.5rem 1.75rem;margin-bottom:1.5rem;}
+.insight-lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);margin-bottom:.6rem;}
+.insight p{font-size:.92rem;color:var(--text);line-height:1.8;}
+.insight p strong{color:var(--orange3);}
+.insight p em{font-style:italic;color:var(--muted);}
+
+/* MODULE CARDS */
+.module{background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:2rem;backdrop-filter:blur(16px);transition:all .35s;position:relative;overflow:hidden;}
+.module::after{content:'';position:absolute;top:-80px;right:-80px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,107,0,.07) 0%,transparent 70%);pointer-events:none;}
+.module:hover{border-color:var(--border-o);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.module-icon{font-size:2.2rem;margin-bottom:.75rem;}
+.module-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:.25rem;}
+.module-price{font-size:.78rem;font-weight:700;color:var(--orange2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.85rem;}
+.module-desc{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;}
+.flow-steps{display:flex;flex-direction:column;gap:.5rem;}
+.flow-step{display:flex;gap:.75rem;align-items:flex-start;font-size:.8rem;color:var(--muted);}
+.step-n{width:22px;height:22px;border-radius:50%;background:rgba(255,107,0,.12);
+  border:1px solid rgba(255,107,0,.25);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:700;color:var(--orange2);}
+
+/* SVG WRAP */
+.svg-wrap{border:1px solid var(--border-o);border-radius:20px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);margin-bottom:1.5rem;}
+.svg-cap{text-align:center;font-size:.78rem;color:var(--muted);font-style:italic;margin-bottom:2.5rem;}
+
+/* BEFORE/AFTER */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;}
+.ba-card{border-radius:16px;padding:1.5rem;backdrop-filter:blur(12px);}
+.ba-before{background:rgba(255,77,77,.05);border:1px solid rgba(255,77,77,.2);}
+.ba-after{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.2);}
+.ba-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.ba-dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.ba-stat{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.2rem;}
+.ba-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:.5rem;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+/* CTA */
+.cta-section{text-align:center;padding:5rem 3rem;border-top:1px solid var(--border);}
+.btn-o{background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;
+  padding:.85rem 2rem;border-radius:100px;font-weight:600;font-size:.9rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+  box-shadow:0 4px 25px rgba(255,107,0,.3);transition:all .3s;}
+.btn-o:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(255,107,0,.5);}
+.btn-g{color:var(--text);padding:.85rem 2rem;border-radius:100px;font-weight:600;
+  font-size:.9rem;text-decoration:none;border:1px solid var(--border-o);transition:all .3s;
+  display:inline-flex;align-items:center;gap:.5rem;}
+.btn-g:hover{border-color:var(--orange);color:var(--orange2);}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .grid-2,.grid-3,.ba-grid,.stat-row{grid-template-columns:1fr;}
+  .wrap{padding:4rem 1.5rem;}
+  .hero{padding:8rem 1.5rem 4rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CG<span>.</span></div>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="badge">📊 Product Case Study · IndiaClan</div>
+    <h1>Trading Insights<br><span class="grad">Marketplace</span></h1>
+    <p class="hero-sub">Solving the Cold-Start Problem · Building Trust at Scale</p>
+    <p class="hero-desc">
+      Built a two-sided marketplace from <strong>zero experts and zero users</strong> — connecting retail investors who were seeking advice from unverified Telegram channels to SEBI-registered experts on a formal, trusted platform.
+      Identified a conversion problem through user research, iterated the product, and drove <strong>500+ subscriptions in 2 months</strong>.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-lbl">Company</span><span class="meta-val">IndiaClan</span></div>
+      <div class="meta-item"><span class="meta-lbl">Role</span><span class="meta-val">Program Manager – Founder's Office</span></div>
+      <div class="meta-item"><span class="meta-lbl">Duration</span><span class="meta-val">Jan 2022 – Jun 2023</span></div>
+      <div class="meta-item"><span class="meta-lbl">Type</span><span class="meta-val">0→1 Marketplace Build</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 1: THE PROBLEM ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 01</div>
+  <h2 class="stitle reveal">The Problem We Were Solving</h2>
+  <p class="ssub reveal">Millions of retail investors in India were making financial decisions based on unverified, anonymous tips from Telegram groups and social media. No accountability. No credentials. No trust. And yet — they kept going back, because they had nowhere else to go.</p>
+
+  <!-- STAT ROW -->
+  <div class="stat-row reveal">
+    <div class="stat-box"><div class="stat-v">10Cr+</div><div class="stat-l">Retail investors in India</div></div>
+    <div class="stat-box"><div class="stat-v">0</div><div class="stat-l">Experts on platform at Day 1</div></div>
+    <div class="stat-box"><div class="stat-v">₹5K/mo</div><div class="stat-l">Cost of expert Telegram channel</div></div>
+    <div class="stat-box" style="border-color:rgba(255,107,0,.3);"><div class="stat-v">₹15–50</div><div class="stat-l">IndiaClan chat per minute</div></div>
+  </div>
+
+  <!-- TWO-SIDED PROBLEM DIAGRAM -->
+  <div class="reveal">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1060 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0a0806;">
+        <defs>
+          <linearGradient id="og" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#FFB347"/></linearGradient>
+          <marker id="arr" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#FF9500" opacity=".7"/></marker>
+          <marker id="arr-r" markerWidth="8" markerHeight="6" refX="2" refY="3" orient="auto"><polygon points="8 0,0 3,8 6" fill="#FF9500" opacity=".7"/></marker>
+        </defs>
+
+        <text x="530" y="30" text-anchor="middle" fill="#FF9500" font-size="11" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">THE MARKET BEFORE INDIACLAN</text>
+
+        <!-- Expert side (left) -->
+        <rect x="30" y="48" width="240" height="240" rx="14" fill="rgba(255,107,0,.06)" stroke="rgba(255,107,0,.2)" stroke-width="1"/>
+        <text x="150" y="75" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">EXPERTS</text>
+        <rect x="50" y="86" width="200" height="40" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="150" y="108" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">📱 Telegram Channel Owners</text>
+        <rect x="50" y="134" width="200" height="40" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="150" y="156" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">📊 Stock Market YouTubers</text>
+        <rect x="50" y="182" width="200" height="40" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="150" y="204" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">🐦 Twitter/X Analysts</text>
+        <text x="150" y="255" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">No formal monetisation</text>
+        <text x="150" y="270" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">No accountability</text>
+        <text x="150" y="285" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">No credibility signal</text>
+
+        <!-- Middle chaos -->
+        <rect x="310" y="80" width="200" height="180" rx="14" fill="rgba(255,77,77,.05)" stroke="rgba(255,77,77,.2)" stroke-width="1.5"/>
+        <text x="410" y="108" text-anchor="middle" fill="#ff4d4d" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">⚠ INFORMAL MARKET</text>
+        <text x="410" y="132" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Unverified Telegram groups</text>
+        <text x="410" y="150" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Anonymous tips, no track record</text>
+        <text x="410" y="168" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Pump-and-dump schemes</text>
+        <text x="410" y="186" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">No refund, no recourse</text>
+        <text x="410" y="204" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">₹5,000/month barrier to entry</text>
+        <text x="410" y="228" text-anchor="middle" fill="#ff4d4d" font-size="22" font-family="Inter,sans-serif">💸</text>
+        <text x="410" y="248" text-anchor="middle" fill="#ff4d4d" font-size="9" font-weight="700" font-family="Inter,sans-serif">RETAIL INVESTORS LOSING MONEY</text>
+
+        <!-- Consumer side (right) -->
+        <rect x="550" y="48" width="240" height="240" rx="14" fill="rgba(96,165,250,.06)" stroke="rgba(96,165,250,.2)" stroke-width="1"/>
+        <text x="670" y="75" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">RETAIL INVESTORS</text>
+        <rect x="570" y="86" width="200" height="40" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="670" y="108" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">💼 Salaried professionals</text>
+        <rect x="570" y="134" width="200" height="40" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="670" y="156" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">🎓 First-time investors</text>
+        <rect x="570" y="182" width="200" height="40" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <text x="670" y="204" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">📈 Small retail traders</text>
+        <text x="670" y="255" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Want guidance, can't afford ₹5K/mo</text>
+        <text x="670" y="270" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Seek advice from unverified sources</text>
+        <text x="670" y="285" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">No trust signal to rely on</text>
+
+        <!-- IndiaClan solution box -->
+        <rect x="820" y="80" width="210" height="180" rx="14" fill="rgba(74,222,128,.06)" stroke="rgba(74,222,128,.25)" stroke-width="1.5"/>
+        <text x="925" y="108" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">✅ INDIACLAN</text>
+        <text x="925" y="130" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">Formal marketplace</text>
+        <text x="925" y="150" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Verified expert profiles</text>
+        <text x="925" y="168" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">₹15–50/min chat access</text>
+        <text x="925" y="186" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Community channels</text>
+        <text x="925" y="204" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Revenue share for experts</text>
+        <text x="925" y="228" text-anchor="middle" fill="#4ade80" font-size="22" font-family="Inter,sans-serif">🎯</text>
+        <text x="925" y="248" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" font-family="Inter,sans-serif">FORMAL · AFFORDABLE · TRUSTED</text>
+
+        <!-- Arrows -->
+        <line x1="510" y1="168" x2="542" y2="168" stroke="#ff4d4d" stroke-width="1.5" opacity=".5" marker-end="url(#arr)"/>
+        <line x1="308" y1="168" x2="276" y2="168" stroke="#ff4d4d" stroke-width="1.5" opacity=".5" marker-end="url(#arr-r)"/>
+        <line x1="793" y1="168" x2="818" y2="168" stroke="#4ade80" stroke-width="1.5" opacity=".6" marker-end="url(#arr)"/>
+        <line x1="552" y1="168" x2="520" y2="168" stroke="#ff4d4d" stroke-width="1.5" opacity=".3" marker-end="url(#arr-r)"/>
+      </svg>
+    </div>
+    <p class="svg-cap">Fig 1. The market gap IndiaClan was built to fill</p>
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-lbl">🧠 PM Framing</div>
+    <p>This is a classic <strong>trust and accessibility problem</strong> dressed as a market gap. The demand (retail investors wanting guidance) existed. The supply (experts with knowledge) existed. What was missing was a <em>formal, low-friction bridge</em> between them — one that lowered the cost of entry for investors and provided legitimate monetisation for experts.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 2: PRODUCT ARCHITECTURE ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 02</div>
+  <h2 class="stitle reveal">Product Architecture — Two Modules</h2>
+  <p class="ssub reveal">The product was designed with two distinct monetisation models that served different stages of the user's trust journey with an expert.</p>
+
+  <div class="grid-2 reveal">
+    <!-- Chat Module -->
+    <div class="module">
+      <div class="card-top"></div>
+      <div class="module-icon">💬</div>
+      <div class="module-title">Chat Module</div>
+      <div class="module-price">₹15–50 per minute · Pay-as-you-go</div>
+      <p class="module-desc">A retail investor can chat 1-on-1 with any expert on the platform by paying per minute — without committing to a monthly channel subscription. Low barrier, high trust-building potential.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-n">1</div><span>User browses expert profiles — sees credentials, ratings, price</span></div>
+        <div class="flow-step"><div class="step-n">2</div><span>Initiates a chat session at the expert's per-minute rate</span></div>
+        <div class="flow-step"><div class="step-n">3</div><span>Asks specific questions about stocks, portfolio, market outlook</span></div>
+        <div class="flow-step"><div class="step-n">4</div><span>Ends session — pays only for time used. No lock-in.</span></div>
+      </div>
+      <div style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border);">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;">Value to each side</div>
+        <p style="font-size:.8rem;color:var(--muted);line-height:1.6;">
+          <span style="color:var(--orange2);">Expert:</span> Earn from casual enquiries, no obligation.<br>
+          <span style="color:var(--blue);">Investor:</span> Try before committing to a full channel subscription.
+        </p>
+      </div>
+    </div>
+
+    <!-- Channel Module -->
+    <div class="module">
+      <div class="card-top"></div>
+      <div class="module-icon">📡</div>
+      <div class="module-title">Channel Module</div>
+      <div class="module-price">Monthly subscription · Expert-set pricing</div>
+      <p class="module-desc">A paid community where investors who trust a specific expert can join their private channel and receive daily trading signals, market insights, and calls — the formal alternative to a Telegram group.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-n">1</div><span>Investor satisfied with chat experience → considers channel</span></div>
+        <div class="flow-step"><div class="step-n">2</div><span>Subscribes to expert's channel at their monthly rate</span></div>
+        <div class="flow-step"><div class="step-n">3</div><span>Receives daily signals, trade calls, and market updates</span></div>
+        <div class="flow-step"><div class="step-n">4</div><span>Can ask questions, interact, and build ongoing relationship</span></div>
+      </div>
+      <div style="margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border);">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;">Value to each side</div>
+        <p style="font-size:.8rem;color:var(--muted);line-height:1.6;">
+          <span style="color:var(--orange2);">Expert:</span> Predictable recurring revenue. Formalised client base.<br>
+          <span style="color:var(--blue);">Investor:</span> Continuous, affordable expert access vs ₹5K Telegram channels.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust Journey Visual -->
+  <div class="reveal" style="margin-top:2rem;">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1060 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0a0806;">
+        <text x="530" y="28" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">USER TRUST JOURNEY</text>
+        <!-- Steps -->
+        <rect x="30" y="44" width="160" height="90" rx="10" fill="rgba(96,165,250,.06)" stroke="rgba(96,165,250,.2)" stroke-width="1"/>
+        <text x="110" y="73" text-anchor="middle" fill="#60a5fa" font-size="18" font-family="Inter,sans-serif">👀</text>
+        <text x="110" y="95" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Discovery</text>
+        <text x="110" y="112" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Expert posts on social</text>
+        <text x="110" y="126" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Performance marketing</text>
+
+        <line x1="193" y1="89" x2="213" y2="89" stroke="#FF9500" stroke-width="1.5" opacity=".5" marker-end="url(#arr)"/>
+
+        <rect x="217" y="44" width="160" height="90" rx="10" fill="rgba(255,107,0,.06)" stroke="rgba(255,107,0,.2)" stroke-width="1"/>
+        <text x="297" y="73" text-anchor="middle" fill="#FF9500" font-size="18" font-family="Inter,sans-serif">💬</text>
+        <text x="297" y="95" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Chat (₹15–50/min)</text>
+        <text x="297" y="112" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Low-cost expert access</text>
+        <text x="297" y="126" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">No long-term commitment</text>
+
+        <line x1="380" y1="89" x2="400" y2="89" stroke="#FF9500" stroke-width="1.5" opacity=".5" marker-end="url(#arr)"/>
+
+        <rect x="403" y="44" width="160" height="90" rx="10" fill="rgba(251,191,36,.06)" stroke="rgba(251,191,36,.2)" stroke-width="1"/>
+        <text x="483" y="73" text-anchor="middle" fill="#fbbf24" font-size="18" font-family="Inter,sans-serif">🤔</text>
+        <text x="483" y="95" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Trust Evaluation</text>
+        <text x="483" y="112" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Did the advice work?</text>
+        <text x="483" y="126" text-anchor="middle" fill="#ff4d4d" font-size="9" font-weight="600" font-family="Inter,sans-serif">⚠ CONVERSION DROPOUT HERE</text>
+
+        <line x1="566" y1="89" x2="586" y2="89" stroke="#FF9500" stroke-width="1.5" opacity=".5" marker-end="url(#arr)"/>
+
+        <rect x="590" y="44" width="160" height="90" rx="10" fill="rgba(74,222,128,.06)" stroke="rgba(74,222,128,.2)" stroke-width="1"/>
+        <text x="670" y="73" text-anchor="middle" fill="#4ade80" font-size="18" font-family="Inter,sans-serif">📡</text>
+        <text x="670" y="95" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Channel Join</text>
+        <text x="670" y="112" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Monthly subscription</text>
+        <text x="670" y="126" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Recurring revenue unlocked</text>
+
+        <line x1="753" y1="89" x2="773" y2="89" stroke="#FF9500" stroke-width="1.5" opacity=".5" marker-end="url(#arr)"/>
+
+        <rect x="777" y="44" width="250" height="90" rx="10" fill="rgba(74,222,128,.04)" stroke="rgba(74,222,128,.15)" stroke-width="1"/>
+        <text x="902" y="73" text-anchor="middle" fill="#4ade80" font-size="18" font-family="Inter,sans-serif">🔁</text>
+        <text x="902" y="95" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Retention + Referral</text>
+        <text x="902" y="112" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Trust established → refers others</text>
+        <text x="902" y="126" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Expert's reputation grows on platform</text>
+      </svg>
+    </div>
+    <p class="svg-cap">Fig 2. Designed user trust journey — Chat acts as the low-cost trust-builder before Channel commitment</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 3: SUPPLY SIDE STRATEGY ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 03</div>
+  <h2 class="stitle reveal">Solving the Cold-Start Problem<br>Supply-First Strategy</h2>
+  <p class="ssub reveal">The marketplace was empty on Day 1. Without quality experts (supply), no investor (demand) would come. I solved this by building supply first — manually, relationship by relationship.</p>
+
+  <div class="grid-2 reveal">
+    <div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <rect width="480" height="320" fill="#0a0806"/>
+          <text x="240" y="30" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">EXPERT ONBOARDING FUNNEL</text>
+          <!-- Funnel layers -->
+          <polygon points="80,48 400,48 370,98 110,98" fill="rgba(255,107,0,.1)" stroke="rgba(255,107,0,.25)" stroke-width="1"/>
+          <text x="240" y="78" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">Identified on Social Media</text>
+          <text x="240" y="92" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Telegram, YouTube, Twitter/X analysts</text>
+
+          <polygon points="110,106 370,106 345,156 135,156" fill="rgba(255,107,0,.08)" stroke="rgba(255,107,0,.2)" stroke-width="1"/>
+          <text x="240" y="131" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">Direct Outreach Made</text>
+          <text x="240" y="147" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">DM on social with concept pitch</text>
+
+          <polygon points="135,164 345,164 325,214 155,214" fill="rgba(255,107,0,.06)" stroke="rgba(255,107,0,.15)" stroke-width="1"/>
+          <text x="240" y="186" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">Pitch: Revenue Share Model</text>
+          <text x="240" y="202" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">"We bring users. You earn from your expertise."</text>
+
+          <polygon points="155,222 325,222 305,272 175,272" fill="rgba(74,222,128,.07)" stroke="rgba(74,222,128,.25)" stroke-width="1"/>
+          <text x="240" y="245" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">Expert Onboarded</text>
+          <text x="240" y="261" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" font-family="Inter,sans-serif">Profile live · Rate set · Platform ready</text>
+
+          <text x="240" y="298" text-anchor="middle" fill="rgba(255,107,0,.4)" font-size="9" font-family="Inter,sans-serif">Manual. Relationship-driven. One by one.</text>
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div style="margin-bottom:1.5rem;">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange2);margin-bottom:1rem;">The Expert Pitch — What Made Them Say Yes</div>
+        <div style="display:flex;flex-direction:column;gap:.85rem;">
+          <div class="card" style="padding:1.1rem 1.25rem;">
+            <div style="font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.3rem;">💰 Revenue Share Model</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.5;">Experts earned a commission on every chat minute and channel subscription. No upfront cost. No risk. Pure upside.</p>
+          </div>
+          <div class="card" style="padding:1.1rem 1.25rem;">
+            <div style="font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.3rem;">📈 New Audience, Zero CAC</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.5;">"We bring the users to you." For experts with an audience, it was incremental revenue. For newer experts, it was a distribution platform.</p>
+          </div>
+          <div class="card" style="padding:1.1rem 1.25rem;">
+            <div style="font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.3rem;">🏆 Credibility Signal</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.5;">Being on a formal platform — with a verified profile and ratings — gave experts a legitimacy that anonymous Telegram groups couldn't.</p>
+          </div>
+          <div class="card" style="padding:1.1rem 1.25rem;">
+            <div style="font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.3rem;">🔁 Formalised Client Base</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.5;">Instead of managing chaotic Telegram groups, they could build a structured, paying subscriber base with a proper platform behind it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-lbl">🧠 PM Insight — Why Supply-First Was the Right Call</div>
+    <p>In a two-sided marketplace, starting with demand is tempting — but fatal if supply is thin. A user who comes, finds few experts, and leaves <strong>never comes back</strong>. I seeded supply first so that when demand arrived through performance marketing and expert referrals, there was something real to convert them on. <em>You only get one first impression with a marketplace user.</em></p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 4: GTM — DEMAND SIDE ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 04</div>
+  <h2 class="stitle reveal">Demand Side — How We Acquired Users</h2>
+  <p class="ssub reveal">Two acquisition channels working in parallel — each reinforcing the other.</p>
+
+  <div class="grid-2 reveal">
+    <div class="module">
+      <div class="card-top"></div>
+      <div class="module-icon">🔗</div>
+      <div class="module-title">Expert-Led Organic</div>
+      <div class="module-price">Channel 1 · Zero CAC</div>
+      <p class="module-desc">Once onboarded, experts posted about IndiaClan on their existing social channels — Twitter, YouTube, Instagram. Their followers (already interested in stock market advice) came directly to the app to chat with the expert they already trusted.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-n">1</div><span>Expert posts about IndiaClan on their social platform</span></div>
+        <div class="flow-step"><div class="step-n">2</div><span>Follower sees post — already trusts this expert</span></div>
+        <div class="flow-step"><div class="step-n">3</div><span>Downloads app, chats at ₹15–50/min instead of ₹5K/month</span></div>
+        <div class="flow-step"><div class="step-n">4</div><span>Positive experience → potential channel subscriber</span></div>
+      </div>
+      <div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.15);border-radius:8px;">
+        <p style="font-size:.8rem;color:var(--green);">✅ Pre-qualified, high-intent users · Existing trust relationship</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="card-top"></div>
+      <div class="module-icon">📣</div>
+      <div class="module-title">Performance Marketing</div>
+      <div class="module-price">Channel 2 · Meta & Google Ads</div>
+      <p class="module-desc">Created stock market content — educational and insight-driven — and ran it as paid campaigns on Meta and Google. Targeted at retail investors actively searching for market guidance or engaging with financial content.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-n">1</div><span>Stock market content created — educational, insight-led</span></div>
+        <div class="flow-step"><div class="step-n">2</div><span>Distributed via Meta Ads and Google Ads</span></div>
+        <div class="flow-step"><div class="step-n">3</div><span>Targeted: financial content viewers, retail investor keywords</span></div>
+        <div class="flow-step"><div class="step-n">4</div><span>App download → browse experts → first chat</span></div>
+      </div>
+      <div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.15);border-radius:8px;">
+        <p style="font-size:.8rem;color:var(--yellow);">⚡ Scalable reach · Lower initial trust vs organic</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 5: THE PROBLEM DISCOVERED ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 05</div>
+  <h2 class="stitle reveal">The Conversion Problem<br>What the Data Told Us at Month 6</h2>
+  <p class="ssub reveal">Six months in, we had healthy top-of-funnel numbers but a critical conversion gap. The data forced a product decision.</p>
+
+  <div class="ba-grid reveal">
+    <div class="ba-card ba-before">
+      <div class="ba-label"><span class="ba-dot" style="background:#ff4d4d;"></span><span style="color:#ff4d4d;">The Problem — 6 Month Numbers</span></div>
+      <div class="ba-stat" style="color:#ff4d4d;">3,000+</div>
+      <div style="font-size:.88rem;font-weight:600;color:var(--text);">Chat sessions completed</div>
+      <div class="ba-desc">Users were coming, chatting with experts, getting advice. Healthy top-of-funnel.</div>
+      <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,77,77,.15);">
+        <div class="ba-stat" style="color:#ff4d4d;">200</div>
+        <div style="font-size:.88rem;font-weight:600;color:var(--text);">Channel subscriptions</div>
+        <div class="ba-desc">Only <strong style="color:#ff4d4d;">6.7% conversion</strong> from chat to channel. Far below target. Revenue stalled.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="ba-card" style="background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.2);">
+        <div class="ba-label"><span class="ba-dot" style="background:var(--yellow);"></span><span style="color:var(--yellow);">What We Did — User Research</span></div>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.7;">We talked directly to users who had <strong style="color:var(--text);">chatted but not joined a channel</strong>. Asked them why. Not a survey — real conversations. The answer was consistent.</p>
+      </div>
+      <div class="ba-card" style="background:rgba(255,107,0,.05);border:1px solid rgba(255,107,0,.25);">
+        <div class="ba-label"><span class="ba-dot" style="background:var(--orange);"></span><span style="color:var(--orange2);">What They Told Us</span></div>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:.6rem;"><strong style="color:var(--white);">1.</strong> After chatting, they weren't sure the advice was actually good — they didn't execute the trade or forgot about it by the time the market opened.</p>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.7;"><strong style="color:var(--white);">2.</strong> One chat wasn't enough to trust an expert with a monthly subscription. They needed to <strong style="color:var(--orange3);">see results live</strong> before committing.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-lbl">🧠 Root Cause — Trust + Real-Time Result</div>
+    <p>The Chat module was solving awareness and initial engagement. But <strong>it wasn't solving trust at the moment of commitment</strong>. Between a chat session and a channel subscription, nothing was bridging the user's biggest question: <em>"Does this expert actually know what they're talking about? Can I see it work in real time, before I pay monthly?"</em></p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 6: THE SOLUTION ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 06</div>
+  <h2 class="stitle reveal">The Product Iteration<br>Live Module + SEBI Compliance</h2>
+  <p class="ssub reveal">Two decisions made in parallel — one regulatory, one product. Together they completely changed the trust dynamic on the platform.</p>
+
+  <div class="grid-2 reveal" style="margin-bottom:2rem;">
+    <div class="module" style="border-color:rgba(255,107,0,.25);">
+      <div class="card-top"></div>
+      <div class="module-icon">🔴</div>
+      <div class="module-title">Live Module</div>
+      <div class="module-price">9 AM – 6 PM · Market Hours · Daily</div>
+      <p class="module-desc">SEBI-registered Research Analysts go live on the platform during active market hours. They share market insights, analyse live price movements, and explain their calls in real time. Viewers can watch, react, and request to join the stream to ask questions directly.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-n">1</div><span>RA goes live at market open (9 AM) on IndiaClan</span></div>
+        <div class="flow-step"><div class="step-n">2</div><span>Shares live insights, trade calls, analysis in real time</span></div>
+        <div class="flow-step"><div class="step-n">3</div><span>Viewers watch, see the market respond live</span></div>
+        <div class="flow-step"><div class="step-n">4</div><span>Viewer requests to join stream → asks their question live</span></div>
+        <div class="flow-step"><div class="step-n">5</div><span>Others in stream react, validate, share their own experience</span></div>
+      </div>
+    </div>
+    <div class="module" style="border-color:rgba(74,222,128,.25);">
+      <div class="card-top" style="background:linear-gradient(90deg,#4ade80,#06b6d4);"></div>
+      <div class="module-icon">✅</div>
+      <div class="module-title">SEBI-Only Policy</div>
+      <div class="module-price">Regulatory Decision · Platform Safety</div>
+      <p class="module-desc">Restricted the platform to only SEBI-registered Research Analysts — eliminating unverified experts. A proactive regulatory and trust decision ahead of potential SEBI scrutiny of unregistered financial advice platforms.</p>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-n">1</div><span>Only SEBI-registered RAs allowed to give signals and trade calls</span></div>
+        <div class="flow-step"><div class="step-n">2</div><span>Verification badge displayed on every expert profile</span></div>
+        <div class="flow-step"><div class="step-n">3</div><span>Non-registered experts can chat but cannot make formal trade calls</span></div>
+        <div class="flow-step"><div class="step-n">4</div><span>Platform protected from regulatory action · User trust increased</span></div>
+      </div>
+      <div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.15);border-radius:8px;">
+        <p style="font-size:.8rem;color:var(--green);">✅ Compliance-first decision · Long-term platform safety</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTION MODULE -->
+  <div class="module reveal" style="border-color:rgba(255,107,0,.3);margin-bottom:2rem;">
+    <div class="card-top"></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;">
+      <div>
+        <div class="module-icon">🔔</div>
+        <div class="module-title">Subscription Module</div>
+        <div class="module-price">Regular Signals · Trade Calls · Alerts</div>
+      </div>
+      <div>
+        <p class="module-desc" style="margin-bottom:1rem;">Alongside the Live module, a subscription layer was introduced — users who subscribe get regular trade calls and signals pushed directly to them on the platform. Actionable. Timely. Tied to market hours so they can execute immediately without forgetting.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;">
+          <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--orange2);padding:.25rem .75rem;border-radius:6px;font-size:.78rem;font-weight:600;">Regular trade signals</span>
+          <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--orange2);padding:.25rem .75rem;border-radius:6px;font-size:.78rem;font-weight:600;">Push notifications at market hours</span>
+          <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--orange2);padding:.25rem .75rem;border-radius:6px;font-size:.78rem;font-weight:600;">Execute while market is live</span>
+          <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.2);color:var(--orange2);padding:.25rem .75rem;border-radius:6px;font-size:.78rem;font-weight:600;">No more forgetting advice</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEFORE AFTER RESULTS -->
+  <div class="reveal">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 1060 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0a0806;">
+        <text x="530" y="28" text-anchor="middle" fill="#FF9500" font-size="11" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">IMPACT — BEFORE vs AFTER LIVE MODULE</text>
+
+        <!-- Before -->
+        <rect x="30" y="45" width="450" height="170" rx="14" fill="rgba(255,77,77,.04)" stroke="rgba(255,77,77,.2)" stroke-width="1"/>
+        <text x="255" y="70" text-anchor="middle" fill="#ff4d4d" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">BEFORE</text>
+
+        <!-- Bar: chats -->
+        <rect x="60" y="85" width="80" height="95" rx="4" fill="rgba(255,77,77,.2)" stroke="rgba(255,77,77,.3)" stroke-width="1"/>
+        <text x="100" y="175" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">3,000+</text>
+        <text x="100" y="195" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Chats</text>
+        <text x="100" y="207" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">(6 months)</text>
+
+        <text x="210" y="148" text-anchor="middle" fill="#7a6e66" font-size="24" font-family="Inter,sans-serif">→</text>
+
+        <!-- Bar: channels (tiny) -->
+        <rect x="260" y="155" width="80" height="25" rx="4" fill="rgba(255,77,77,.15)" stroke="rgba(255,77,77,.2)" stroke-width="1"/>
+        <text x="300" y="175" text-anchor="middle" fill="#ff4d4d" font-size="11" font-weight="700" font-family="Inter,sans-serif">200</text>
+        <text x="300" y="195" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Channel joins</text>
+        <text x="300" y="207" text-anchor="middle" fill="#ff4d4d" font-size="9" font-weight="700" font-family="Inter,sans-serif">6.7% conversion</text>
+
+        <text x="390" y="133" text-anchor="middle" fill="#ff4d4d" font-size="28" font-family="Inter,sans-serif">😟</text>
+
+        <!-- After -->
+        <rect x="510" y="45" width="520" height="170" rx="14" fill="rgba(74,222,128,.04)" stroke="rgba(74,222,128,.25)" stroke-width="1.5"/>
+        <text x="770" y="70" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">AFTER — LIVE MODULE LAUNCHED</text>
+
+        <!-- Bar: subs -->
+        <rect x="540" y="85" width="80" height="95" rx="4" fill="rgba(74,222,128,.2)" stroke="rgba(74,222,128,.35)" stroke-width="1"/>
+        <text x="580" y="175" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">500+</text>
+        <text x="580" y="193" text-anchor="middle" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Subscriptions</text>
+        <text x="580" y="205" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" font-family="Inter,sans-serif">In just 2 months</text>
+
+        <text x="690" y="148" text-anchor="middle" fill="#4ade80" font-size="24" font-family="Inter,sans-serif">📈</text>
+
+        <rect x="730" y="90" width="270" height="110" rx="10" fill="rgba(74,222,128,.04)" stroke="rgba(74,222,128,.1)" stroke-width="1"/>
+        <text x="865" y="115" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Why it worked:</text>
+        <text x="865" y="135" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Users saw live market behaviour</text>
+        <text x="865" y="153" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Heard others' feedback in real time</text>
+        <text x="865" y="171" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Trust built in hours, not weeks</text>
+        <text x="865" y="189" text-anchor="middle" fill="#4ade80" font-size="9.5" font-weight="700" font-family="Inter,sans-serif">→ Conversion dramatically improved</text>
+      </svg>
+    </div>
+    <p class="svg-cap">Fig 3. Before/After — Impact of Live Module on subscription conversion</p>
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-lbl">💡 Why Live Changed Everything</div>
+    <p>The Live module solved both barriers simultaneously. <strong>Trust:</strong> users could watch an expert analyse the market in real time, see their calls play out, and hear other community members validate or question — before paying a rupee. <strong>Real-time result:</strong> when signals are delivered during market hours via live stream, users act on them immediately instead of forgetting. <em>The chat proved the expert existed. The live stream proved the expert was worth following.</em></p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SEC 7: PM LEARNINGS ══ -->
+<div class="wrap">
+  <div class="slabel reveal">Section 07</div>
+  <h2 class="stitle reveal">What This Shows<br>About How I Think as a PM</h2>
+
+  <div class="grid-3 reveal">
+    <div class="card">
+      <div class="card-top"></div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🔍</div>
+      <h4 style="font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;">Data-Driven Problem Discovery</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">I didn't assume why conversion was low. I looked at the funnel numbers (3K chats → 200 joins), identified the drop, and went to users to understand the root cause before touching the product.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"></div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🎯</div>
+      <h4 style="font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;">User Research First</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Talked directly to users who chatted but didn't convert — not surveys, real conversations. Found two consistent themes: trust deficit and real-time execution gap. Built the solution around both.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"></div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">⚖️</div>
+      <h4 style="font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;">Regulatory Foresight</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">The SEBI-only decision wasn't forced on us — we made it proactively. Saw the regulatory risk before it became a problem, protected the platform, and turned compliance into a trust signal.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"></div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🏗</div>
+      <h4 style="font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;">Supply-First Marketplace Thinking</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Understood that the cold-start problem in marketplaces must be solved on the supply side first. A user who finds no experts never returns. Built supply before scaling demand.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"></div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">🔁</div>
+      <h4 style="font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;">Product Iteration from Insight</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">The Live module wasn't a random feature — it was a direct response to a specific user insight. Problem → research → hypothesis → feature → result. That's the PM loop.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"></div>
+      <div style="font-size:1.8rem;margin-bottom:.6rem;">📐</div>
+      <h4 style="font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.5rem;">Trust as a Product Metric</h4>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Treated trust not as a soft goal but as a measurable thing: 6.7% chat-to-channel conversion told us trust was broken. 500 subs in 2 months told us we'd fixed it. Trust has a funnel.</p>
+    </div>
+  </div>
+
+  <!-- FINAL NUMBERS -->
+  <div class="stat-row reveal" style="margin-top:3rem;">
+    <div class="stat-box" style="border-color:rgba(255,107,0,.3);"><div class="stat-v">100K+</div><div class="stat-l">App Downloads</div></div>
+    <div class="stat-box" style="border-color:rgba(255,107,0,.3);"><div class="stat-v">3,000+</div><div class="stat-l">Chat Sessions</div></div>
+    <div class="stat-box" style="border-color:rgba(74,222,128,.3);"><div class="stat-v" style="background:linear-gradient(135deg,#4ade80,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">500+</div><div class="stat-l">Subscriptions in 2 months</div></div>
+    <div class="stat-box" style="border-color:rgba(255,107,0,.3);"><div class="stat-v">₹30L+</div><div class="stat-l">Revenue Generated</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="cta-section">
+  <p class="slabel" style="justify-content:center;margin-bottom:1rem;">More Work</p>
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:1rem;">See the full portfolio</h2>
+  <p style="color:var(--muted);margin-bottom:2rem;">IndiaClan is one of several PM case studies in my portfolio.</p>
+  <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+    <a href="index.html#projects" class="btn-o">← Back to Portfolio</a>
+    <a href="mailto:chitranshu031998@gmail.com" class="btn-g">Work With Me →</a>
+  </div>
+</div>
+
+<footer>Chitranshu Gupta · IndiaClan · Program Manager Founder's Office · Jan 2022 – Jun 2023</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on');});},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const g=document.createElement('div');
+Object.assign(g.style,{position:'fixed',pointerEvents:'none',zIndex:'9999',width:'280px',height:'280px',borderRadius:'50%',background:'radial-gradient(circle,rgba(255,107,0,0.05) 0%,transparent 70%)',transform:'translate(-50%,-50%)',transition:'left .08s,top .08s',top:'0',left:'0'});
+document.body.appendChild(g);
+document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});
+</script>
+</body>
+</html>

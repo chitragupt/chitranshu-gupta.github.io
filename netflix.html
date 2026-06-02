@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Netflix AI Analysis — Chitranshu Gupta</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{
+      --bg:#060404; --bg2:#0c0806; --card:rgba(255,255,255,0.04);
+      --border:rgba(255,255,255,0.07); --border-o:rgba(255,107,0,0.25);
+      --orange:#FF6B00; --orange2:#FF9500; --orange3:#FFB347;
+      --red:#E50914; --red2:#ff4d4d;
+      --text:#f0ece8; --muted:#7a6e66; --white:#ffffff;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 3rem;
+      display:flex;justify-content:space-between;align-items:center;
+      background:rgba(6,4,4,0.85);backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);}
+    .nav-logo span{background:linear-gradient(135deg,var(--orange),var(--orange3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .nav-back{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;
+      display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;}
+    .nav-back:hover{color:var(--orange2);}
+
+    /* HERO */
+    .case-hero{
+      min-height:60vh;display:flex;align-items:center;
+      padding:9rem 3rem 5rem;position:relative;overflow:hidden;
+    }
+    .hero-bg-glow{
+      position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse 70% 60% at 60% 40%, rgba(229,9,20,0.08) 0%, rgba(255,107,0,0.06) 40%, transparent 70%);
+    }
+    .hero-grid-lines{
+      position:absolute;inset:0;
+      background-image:linear-gradient(rgba(255,107,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,0.04) 1px,transparent 1px);
+      background-size:50px 50px;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+    }
+    .hero-inner{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:2;}
+    .case-badge{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      background:rgba(229,9,20,0.1);border:1px solid rgba(229,9,20,0.3);
+      color:#ff6b6b;padding:0.4rem 1rem;border-radius:100px;
+      font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+      margin-bottom:1.5rem;
+    }
+    .case-hero h1{
+      font-family:'Space Grotesk',sans-serif;
+      font-size:clamp(2.5rem,6vw,5rem);font-weight:700;
+      letter-spacing:-0.03em;line-height:1.05;color:var(--white);
+      margin-bottom:1.2rem;
+    }
+    .case-hero h1 .grad{
+      background:linear-gradient(135deg,var(--orange),var(--orange3));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .case-meta{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;}
+    .meta-item{display:flex;flex-direction:column;gap:0.2rem;}
+    .meta-label{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+    .meta-value{font-size:0.88rem;font-weight:500;color:var(--text);}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+    .htag{
+      font-size:0.75rem;font-weight:600;padding:0.3rem 0.85rem;border-radius:6px;
+      border:1px solid var(--border-o);color:var(--orange2);
+      background:rgba(255,107,0,0.06);
+    }
+
+    /* SECTION */
+    .wrap{max-width:1100px;margin:0 auto;padding:5rem 3rem;position:relative;z-index:10;}
+    .slabel{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+      color:var(--orange2);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem;}
+    .slabel::before{content:'';width:20px;height:1px;background:var(--orange);}
+    .stitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);
+      font-weight:700;color:var(--white);letter-spacing:-0.02em;line-height:1.2;margin-bottom:0.75rem;}
+    .ssub{color:var(--muted);font-size:0.95rem;line-height:1.75;max-width:620px;margin-bottom:3rem;}
+    .divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--border-o),transparent);margin:0;}
+
+    /* FEATURE CARDS */
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
+    .feat-card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;
+      backdrop-filter:blur(12px);transition:all 0.3s;position:relative;overflow:hidden;
+    }
+    .feat-card.starred{border-color:var(--border-o);}
+    .feat-card.starred::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,var(--orange),var(--orange3));
+    }
+    .feat-card:hover{border-color:var(--border-o);transform:translateY(-3px);
+      box-shadow:0 16px 40px rgba(0,0,0,0.35);}
+    .feat-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;
+      color:rgba(255,107,0,0.15);margin-bottom:0.5rem;letter-spacing:-0.03em;}
+    .feat-title{font-size:0.95rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;}
+    .feat-star{
+      display:inline-flex;align-items:center;gap:0.3rem;
+      font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+      color:var(--orange2);background:rgba(255,107,0,0.1);
+      padding:0.2rem 0.6rem;border-radius:100px;border:1px solid rgba(255,107,0,0.2);
+      margin-bottom:0.5rem;
+    }
+    .feat-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+
+    /* SVG MOCKUP WRAPPER */
+    .mockup-wrap{
+      border-radius:20px;overflow:hidden;
+      border:1px solid var(--border-o);
+      box-shadow:0 30px 80px rgba(0,0,0,0.5),0 0 60px rgba(255,107,0,0.06);
+      margin-bottom:1.5rem;
+    }
+    .mockup-caption{text-align:center;font-size:0.78rem;color:var(--muted);
+      font-style:italic;margin-bottom:2.5rem;}
+
+    /* TWO COLUMN */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;}
+    .one-col{display:grid;gap:2rem;}
+
+    /* TABLE */
+    .pm-table{width:100%;border-collapse:collapse;font-size:0.88rem;}
+    .pm-table th{
+      text-align:left;padding:0.85rem 1.2rem;
+      background:rgba(255,107,0,0.08);color:var(--orange2);
+      font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+      border-bottom:1px solid var(--border-o);
+    }
+    .pm-table td{padding:0.9rem 1.2rem;border-bottom:1px solid var(--border);
+      color:var(--text);line-height:1.6;vertical-align:top;}
+    .pm-table tr:last-child td{border-bottom:none;}
+    .pm-table tr:hover td{background:rgba(255,107,0,0.03);}
+    .table-wrap{
+      border:1px solid var(--border);border-radius:14px;overflow:hidden;
+      backdrop-filter:blur(12px);
+    }
+
+    /* INSIGHT CARD */
+    .insight{
+      background:rgba(255,107,0,0.06);border:1px solid var(--border-o);
+      border-radius:14px;padding:1.5rem 1.75rem;
+    }
+    .insight-label{font-size:0.68rem;font-weight:700;letter-spacing:0.12em;
+      text-transform:uppercase;color:var(--orange2);margin-bottom:0.6rem;}
+    .insight p{font-size:0.92rem;color:var(--text);line-height:1.75;}
+    .insight p strong{color:var(--white);}
+
+    /* METRIC CARDS */
+    .metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+    .metric-card{
+      background:var(--card);border:1px solid var(--border);border-radius:14px;
+      padding:1.4rem 1.5rem;backdrop-filter:blur(12px);transition:all 0.3s;
+    }
+    .metric-card:hover{border-color:var(--border-o);transform:translateY(-3px);}
+    .metric-card .mval{
+      font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;
+      background:linear-gradient(135deg,var(--orange2),var(--orange3));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:0.35rem;
+    }
+    .metric-card .mlbl{font-size:0.8rem;font-weight:600;color:var(--white);margin-bottom:0.25rem;}
+    .metric-card .mwhy{font-size:0.75rem;color:var(--muted);line-height:1.5;}
+
+    /* PILL TAGS */
+    .pill-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;}
+    .pill{font-size:0.78rem;font-weight:500;color:var(--text);
+      background:rgba(255,255,255,0.04);border:1px solid var(--border);
+      padding:0.28rem 0.75rem;border-radius:6px;transition:all 0.2s;}
+    .pill:hover{border-color:var(--border-o);color:var(--orange2);}
+
+    /* CTA */
+    .case-cta{
+      text-align:center;padding:5rem 3rem;
+      background:rgba(255,107,0,0.02);border-top:1px solid var(--border);
+    }
+    .case-cta h2{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;
+      color:var(--white);letter-spacing:-0.02em;margin-bottom:1rem;}
+    .case-cta p{color:var(--muted);margin-bottom:2rem;font-size:0.95rem;}
+    .btn-o{background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;
+      padding:0.85rem 2rem;border-radius:100px;font-weight:600;font-size:0.9rem;
+      text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;
+      box-shadow:0 4px 25px rgba(255,107,0,0.3);transition:all 0.3s;}
+    .btn-o:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(255,107,0,0.5);}
+    .btn-g{color:var(--text);padding:0.85rem 2rem;border-radius:100px;font-weight:600;
+      font-size:0.9rem;text-decoration:none;border:1px solid var(--border-o);
+      transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem;}
+    .btn-g:hover{border-color:var(--orange);color:var(--orange2);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+    .reveal.on{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;}
+      .two-col{grid-template-columns:1fr;}
+      .wrap{padding:4rem 1.5rem;}
+      .case-hero{padding:8rem 1.5rem 4rem;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CG<span>.</span></div>
+  <a href="index.html" class="nav-back">← Back to Portfolio</a>
+</nav>
+
+<!-- HERO -->
+<div class="case-hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div class="case-badge">⭐ PM Assignment · Eduinx Batch 8</div>
+    <h1>Netflix<br><span class="grad">AI Features</span><br>Analysis</h1>
+    <div class="case-meta">
+      <div class="meta-item"><span class="meta-label">Company</span><span class="meta-value">Netflix</span></div>
+      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">AI Feature Analysis + New Feature Proposal</span></div>
+      <div class="meta-item"><span class="meta-label">Program</span><span class="meta-value">Eduinx AI PM · Batch 8</span></div>
+      <div class="meta-item"><span class="meta-label">By</span><span class="meta-value">Chitranshu Gupta</span></div>
+    </div>
+    <div class="hero-tags">
+      <span class="htag">AI/ML</span><span class="htag">Recommendation Systems</span>
+      <span class="htag">Product Strategy</span><span class="htag">Gen AI</span>
+      <span class="htag">Engagement Metrics</span><span class="htag">Virality</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1 — AI Features Overview -->
+<div class="wrap reveal">
+  <div class="slabel">Section 01</div>
+  <h2 class="stitle">All AI Features Identified</h2>
+  <p class="ssub">Netflix embeds AI/ML across the full user journey — from login to content discovery to engagement. Here are the 7 features identified.</p>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-num">01</div>
+      <div class="feat-title">Auto Login</div>
+      <p class="feat-desc">Automatically detects and populates login credentials, reducing friction at the entry point of the user journey.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">02</div>
+      <div class="feat-title">Profile Suggestions</div>
+      <p class="feat-desc">Recommends creating separate profiles per household member so individual watch histories stay distinct and unpolluted.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">03</div>
+      <div class="feat-title">Interest Capturing (Onboarding)</div>
+      <p class="feat-desc">Solves the cold-start problem by collecting genre and title preferences upfront to personalise the home screen before any watch history exists.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">04</div>
+      <div class="feat-title">Personalised Home Screen</div>
+      <p class="feat-desc">For new users: regional + interest-based. For returning users: dynamically updated from watch history, completion rates, and engagement signals.</p>
+    </div>
+    <div class="feat-card starred">
+      <div class="feat-star">⭐ Deep Dive Selected</div>
+      <div class="feat-num">05</div>
+      <div class="feat-title">AI Picks for Users</div>
+      <p class="feat-desc">Surfaces curated recommendations via watch history, regional trends, and behaviour signals. Uses contextual labels like "Because you watched..." to add transparency.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">06</div>
+      <div class="feat-title">Clips (Short-form Preview)</div>
+      <p class="feat-desc">Reel-style short previews of Netflix content. Currently editorial rather than fully personalised — a product gap worth addressing.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-num">07</div>
+      <div class="feat-title">Category Browsing</div>
+      <p class="feat-desc">Genre-based exploration surfacing content based on watch history within that genre, or regional popularity for new category explorers.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 2 — AI Picks Deep Dive -->
+<div class="wrap">
+  <div class="slabel reveal">Section 02</div>
+  <h2 class="stitle reveal">Feature Deep Dive — AI Picks</h2>
+  <p class="ssub reveal">Understanding the input/output model and the ML technique powering Netflix's core recommendation carousel.</p>
+
+  <!-- INPUT/OUTPUT TABLE -->
+  <div class="reveal" style="margin-bottom:2.5rem;">
+    <div class="table-wrap">
+      <table class="pm-table">
+        <thead>
+          <tr><th>Variable Type</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--orange2);font-weight:600;">Input Variables</td>
+            <td>Genre preference · Language · Watch history · Duration spent per title · Skip rate · Regional popularity signals</td>
+          </tr>
+          <tr>
+            <td style="color:var(--orange2);font-weight:600;">Output</td>
+            <td>A personalised carousel of Movies and Web Series ranked by predicted relevance score</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ML MODEL DIAGRAM -->
+  <div class="reveal">
+    <div class="slabel" style="margin-bottom:1rem;">ML Model Visualisation</div>
+    <div class="mockup-wrap">
+      <svg viewBox="0 0 1060 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0a0806;">
+        <defs>
+          <linearGradient id="og" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FF6B00"/>
+            <stop offset="100%" stop-color="#FFB347"/>
+          </linearGradient>
+          <linearGradient id="og2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#FF6B00" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="glow2">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feComposite in="SourceGraphic" in2="b" operator="over"/>
+          </filter>
+          <marker id="arr" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#FF9500" opacity="0.8"/>
+          </marker>
+        </defs>
+
+        <!-- Background grid -->
+        <rect width="1060" height="380" fill="#0a0806"/>
+        <line x1="0" y1="190" x2="1060" y2="190" stroke="rgba(255,107,0,0.05)" stroke-width="1"/>
+        <line x1="530" y1="0" x2="530" y2="380" stroke="rgba(255,107,0,0.05)" stroke-width="1"/>
+
+        <!-- INPUT BOX -->
+        <rect x="30" y="50" width="200" height="280" rx="12" fill="rgba(255,107,0,0.05)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
+        <text x="130" y="80" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">INPUTS</text>
+        <!-- input items -->
+        <g font-family="Inter,sans-serif" font-size="12" fill="#7a6e66">
+          <rect x="45" y="93" width="170" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="130" y="111" text-anchor="middle" fill="#c0b8b0">Genre Preference</text>
+          <rect x="45" y="129" width="170" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="130" y="147" text-anchor="middle" fill="#c0b8b0">Language</text>
+          <rect x="45" y="165" width="170" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="130" y="183" text-anchor="middle" fill="#c0b8b0">Watch History</text>
+          <rect x="45" y="201" width="170" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="130" y="219" text-anchor="middle" fill="#c0b8b0">Duration Spent</text>
+          <rect x="45" y="237" width="170" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="130" y="255" text-anchor="middle" fill="#c0b8b0">Skip Rate</text>
+          <rect x="45" y="273" width="170" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="130" y="291" text-anchor="middle" fill="#c0b8b0">Regional Popularity</text>
+        </g>
+
+        <!-- Arrow 1 -->
+        <line x1="232" y1="190" x2="300" y2="190" stroke="#FF9500" stroke-width="1.5" opacity="0.6" marker-end="url(#arr)"/>
+
+        <!-- MODEL BOX -->
+        <rect x="300" y="80" width="200" height="220" rx="14" fill="rgba(229,9,20,0.06)" stroke="rgba(229,9,20,0.3)" stroke-width="1.5"/>
+        <text x="400" y="108" text-anchor="middle" fill="#ff6b6b" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">ML ENGINE</text>
+        <!-- Layer 1 -->
+        <rect x="318" y="118" width="164" height="36" rx="8" fill="rgba(229,9,20,0.1)" stroke="rgba(229,9,20,0.2)" stroke-width="1"/>
+        <text x="400" y="133" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="600" font-family="Inter,sans-serif">Supervised Classification</text>
+        <text x="400" y="147" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Multi-label content tagging</text>
+        <!-- Arrow between layers -->
+        <line x1="400" y1="155" x2="400" y2="167" stroke="rgba(255,107,0,0.4)" stroke-width="1" marker-end="url(#arr)"/>
+        <!-- Layer 2 -->
+        <rect x="318" y="168" width="164" height="36" rx="8" fill="rgba(255,107,0,0.08)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
+        <text x="400" y="183" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="600" font-family="Inter,sans-serif">Collaborative Filtering</text>
+        <text x="400" y="197" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Similar taste profiles</text>
+        <!-- Arrow between layers -->
+        <line x1="400" y1="205" x2="400" y2="217" stroke="rgba(255,107,0,0.4)" stroke-width="1" marker-end="url(#arr)"/>
+        <!-- Layer 3 -->
+        <rect x="318" y="218" width="164" height="36" rx="8" fill="rgba(255,149,0,0.08)" stroke="rgba(255,149,0,0.2)" stroke-width="1"/>
+        <text x="400" y="233" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="600" font-family="Inter,sans-serif">Relevance Ranking</text>
+        <text x="400" y="247" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">Predicted engagement score</text>
+
+        <!-- Arrow 2 -->
+        <line x1="502" y1="190" x2="570" y2="190" stroke="#FF9500" stroke-width="1.5" opacity="0.6" marker-end="url(#arr)"/>
+
+        <!-- OUTPUT BOX -->
+        <rect x="570" y="80" width="210" height="220" rx="14" fill="rgba(255,107,0,0.05)" stroke="rgba(255,107,0,0.25)" stroke-width="1.5"/>
+        <text x="675" y="108" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">OUTPUT CAROUSEL</text>
+        <!-- Carousel item mocks -->
+        <g>
+          <rect x="586" y="118" width="178" height="50" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect x="596" y="128" width="35" height="30" rx="4" fill="rgba(229,9,20,0.3)"/>
+          <text x="640" y="140" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">Stranger Things S4</text>
+          <text x="640" y="153" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Because you watched Ozark</text>
+
+          <rect x="586" y="176" width="178" height="50" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect x="596" y="186" width="35" height="30" rx="4" fill="rgba(255,107,0,0.3)"/>
+          <text x="640" y="198" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">Wednesday</text>
+          <text x="640" y="211" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Popular in your region</text>
+
+          <rect x="586" y="234" width="178" height="50" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect x="596" y="244" width="35" height="30" rx="4" fill="rgba(100,100,200,0.3)"/>
+          <text x="640" y="256" fill="#f0ece8" font-size="10" font-weight="600" font-family="Inter,sans-serif">Peaky Blinders</text>
+          <text x="640" y="269" fill="#7a6e66" font-size="9" font-family="Inter,sans-serif">Matches your genre taste</text>
+        </g>
+
+        <!-- Vertical label on right -->
+        <text x="815" y="190" text-anchor="middle" fill="rgba(255,107,0,0.3)" font-size="80" font-weight="900" font-family="Space Grotesk,sans-serif" transform="rotate(-90,815,190)" letter-spacing="-4">AI PICKS</text>
+
+        <!-- Bottom note -->
+        <text x="530" y="355" text-anchor="middle" fill="rgba(122,110,102,0.7)" font-size="11" font-family="Inter,sans-serif">Netflix Supervised Classification + Collaborative Filtering · Multi-dimensional content labelling</text>
+      </svg>
+    </div>
+    <p class="mockup-caption">Fig 1. Netflix AI Picks — ML Model Architecture</p>
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-label">🧠 PM Insight</div>
+    <p>Netflix labels every piece of content across multiple dimensions — genre, mood, pace, language, era — and matches it against a user's engagement history. <strong>Collaborative filtering then layers on top:</strong> users with similar taste profiles influence each other's carousels, creating a social signal without requiring explicit social interaction.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 3 — PROPOSED IMPROVEMENT -->
+<div class="wrap">
+  <div class="slabel reveal">Section 03</div>
+  <h2 class="stitle reveal">Proposed Improvement<br>to AI Picks</h2>
+  <p class="ssub reveal">The current carousel mixes movies and web series without considering commitment signals — reducing relevance and likely hurting completion rates.</p>
+
+  <!-- BEFORE / AFTER MOCKUP -->
+  <div class="two-col reveal" style="margin-bottom:2.5rem;">
+    <!-- BEFORE -->
+    <div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#ff4d4d;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+        <span style="width:8px;height:8px;background:#ff4d4d;border-radius:50%;display:inline-block;"></span> Current — Problem
+      </div>
+      <div class="mockup-wrap">
+        <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#141010;">
+          <defs>
+            <linearGradient id="redglow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(229,9,20,0.15)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="300" fill="#0d0808"/>
+          <!-- Netflix-style top bar -->
+          <rect width="480" height="40" fill="#0d0808"/>
+          <text x="20" y="26" fill="#E50914" font-size="18" font-weight="900" font-family="Space Grotesk,sans-serif">NETFLIX</text>
+          <text x="340" y="26" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Home · Series · Films · New</text>
+
+          <!-- Mixed carousel label -->
+          <text x="20" y="60" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">AI Picks For You</text>
+
+          <!-- Mixed content cards (problem) -->
+          <g>
+            <!-- Card 1: movie -->
+            <rect x="20" y="68" width="80" height="110" rx="6" fill="#1e1414" stroke="#333" stroke-width="1"/>
+            <rect x="20" y="68" width="80" height="70" rx="6" fill="rgba(100,50,50,0.5)"/>
+            <text x="60" y="108" text-anchor="middle" fill="rgba(229,9,20,0.6)" font-size="16" font-family="Inter,sans-serif">🎬</text>
+            <text x="60" y="153" text-anchor="middle" fill="#7a6e66" font-size="8" font-family="Inter,sans-serif">MOVIE · 2hr</text>
+            <text x="60" y="165" text-anchor="middle" fill="#c0b8b0" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">Sci-Fi Action</text>
+
+            <!-- Card 2: series -->
+            <rect x="110" y="68" width="80" height="110" rx="6" fill="#1a1e14" stroke="#333" stroke-width="1"/>
+            <rect x="110" y="68" width="80" height="70" rx="6" fill="rgba(50,80,50,0.5)"/>
+            <text x="150" y="108" text-anchor="middle" fill="rgba(100,200,100,0.6)" font-size="16" font-family="Inter,sans-serif">📺</text>
+            <text x="150" y="153" text-anchor="middle" fill="#7a6e66" font-size="8" font-family="Inter,sans-serif">SERIES · S3</text>
+            <text x="150" y="165" text-anchor="middle" fill="#c0b8b0" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">Romance</text>
+
+            <!-- Card 3: movie -->
+            <rect x="200" y="68" width="80" height="110" rx="6" fill="#141a1e" stroke="#333" stroke-width="1"/>
+            <rect x="200" y="68" width="80" height="70" rx="6" fill="rgba(50,50,100,0.5)"/>
+            <text x="240" y="108" text-anchor="middle" fill="rgba(100,100,200,0.6)" font-size="16" font-family="Inter,sans-serif">🎬</text>
+            <text x="240" y="153" text-anchor="middle" fill="#7a6e66" font-size="8" font-family="Inter,sans-serif">MOVIE · 1.5hr</text>
+            <text x="240" y="165" text-anchor="middle" fill="#c0b8b0" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">Rom-Com</text>
+
+            <!-- Card 4: series (faded = skipped) -->
+            <rect x="290" y="68" width="80" height="110" rx="6" fill="#1e1a14" stroke="#333" stroke-width="1" opacity="0.5"/>
+            <rect x="290" y="68" width="80" height="70" rx="6" fill="rgba(100,80,30,0.3)" opacity="0.5"/>
+            <text x="330" y="108" text-anchor="middle" fill="rgba(200,150,50,0.4)" font-size="16" font-family="Inter,sans-serif">📺</text>
+            <text x="330" y="153" text-anchor="middle" fill="#4a4040" font-size="8" font-family="Inter,sans-serif">SERIES · S1</text>
+            <text x="330" y="165" text-anchor="middle" fill="#5a5250" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">Thriller</text>
+
+            <!-- Card 5: movie -->
+            <rect x="380" y="68" width="80" height="110" rx="6" fill="#1e141e" stroke="#333" stroke-width="1"/>
+            <rect x="380" y="68" width="80" height="70" rx="6" fill="rgba(100,30,100,0.4)"/>
+            <text x="420" y="108" text-anchor="middle" fill="rgba(200,50,200,0.5)" font-size="16" font-family="Inter,sans-serif">🎬</text>
+            <text x="420" y="153" text-anchor="middle" fill="#7a6e66" font-size="8" font-family="Inter,sans-serif">MOVIE · 2.5hr</text>
+            <text x="420" y="165" text-anchor="middle" fill="#c0b8b0" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">Drama</text>
+          </g>
+
+          <!-- Problem annotation -->
+          <rect x="20" y="195" width="440" height="60" rx="8" fill="rgba(229,9,20,0.07)" stroke="rgba(229,9,20,0.2)" stroke-width="1"/>
+          <text x="240" y="217" text-anchor="middle" fill="#ff6b6b" font-size="10" font-weight="700" font-family="Inter,sans-serif">❌  PROBLEM: Mixed types + irrelevant genres in same row</text>
+          <text x="240" y="232" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">User binge-watched 3 seasons of a thriller</text>
+          <text x="240" y="246" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">→ Gets shown rom-coms and short films. Low relevance. High skip rate.</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- AFTER -->
+    <div>
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#4ade80;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+        <span style="width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block;"></span> Proposed — Solution
+      </div>
+      <div class="mockup-wrap">
+        <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <rect width="480" height="300" fill="#0d0808"/>
+          <rect width="480" height="40" fill="#0d0808"/>
+          <text x="20" y="26" fill="#E50914" font-size="18" font-weight="900" font-family="Space Grotesk,sans-serif">NETFLIX</text>
+          <text x="340" y="26" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Home · Series · Films · New</text>
+
+          <!-- SERIES carousel -->
+          <rect x="15" y="44" width="450" height="3" rx="2" fill="rgba(255,107,0,0.4)"/>
+          <text x="20" y="60" fill="#FF9500" font-size="10" font-weight="700" font-family="Inter,sans-serif">📺 Series Picks — Based on Your Binge History</text>
+
+          <g>
+            <rect x="20" y="66" width="70" height="90" rx="6" fill="#1a1e14" stroke="rgba(74,222,128,0.3)" stroke-width="1.5"/>
+            <rect x="20" y="66" width="70" height="55" rx="6" fill="rgba(50,80,50,0.6)"/>
+            <text x="55" y="98" text-anchor="middle" fill="rgba(100,200,100,0.8)" font-size="14" font-family="Inter,sans-serif">📺</text>
+            <text x="55" y="137" text-anchor="middle" fill="#4ade80" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">95% MATCH</text>
+            <text x="55" y="148" text-anchor="middle" fill="#c0b8b0" font-size="8" font-weight="600" font-family="Inter,sans-serif">Thriller · S4</text>
+
+            <rect x="98" y="66" width="70" height="90" rx="6" fill="#1a1e14" stroke="rgba(74,222,128,0.25)" stroke-width="1"/>
+            <rect x="98" y="66" width="70" height="55" rx="6" fill="rgba(60,90,60,0.5)"/>
+            <text x="133" y="98" text-anchor="middle" fill="rgba(100,200,100,0.7)" font-size="14" font-family="Inter,sans-serif">📺</text>
+            <text x="133" y="137" text-anchor="middle" fill="#4ade80" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">92% MATCH</text>
+            <text x="133" y="148" text-anchor="middle" fill="#c0b8b0" font-size="8" font-weight="600" font-family="Inter,sans-serif">Crime · S2</text>
+
+            <rect x="176" y="66" width="70" height="90" rx="6" fill="#1a1e14" stroke="rgba(74,222,128,0.2)" stroke-width="1"/>
+            <rect x="176" y="66" width="70" height="55" rx="6" fill="rgba(55,85,55,0.4)"/>
+            <text x="211" y="98" text-anchor="middle" fill="rgba(100,200,100,0.6)" font-size="14" font-family="Inter,sans-serif">📺</text>
+            <text x="211" y="137" text-anchor="middle" fill="#6adc90" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">88% MATCH</text>
+            <text x="211" y="148" text-anchor="middle" fill="#c0b8b0" font-size="8" font-weight="600" font-family="Inter,sans-serif">Drama · S3</text>
+          </g>
+
+          <!-- MOVIES carousel -->
+          <rect x="15" y="170" width="450" height="3" rx="2" fill="rgba(255,107,0,0.4)"/>
+          <text x="20" y="186" fill="#FF9500" font-size="10" font-weight="700" font-family="Inter,sans-serif">🎬 Film Picks — Explore &amp; Discover</text>
+          <g>
+            <rect x="20" y="192" width="70" height="90" rx="6" fill="#141a1e" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+            <rect x="20" y="192" width="70" height="55" rx="6" fill="rgba(50,50,100,0.5)"/>
+            <text x="55" y="224" text-anchor="middle" fill="rgba(100,100,200,0.8)" font-size="14" font-family="Inter,sans-serif">🎬</text>
+            <text x="55" y="263" text-anchor="middle" fill="#FF9500" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">TOP PICK</text>
+            <text x="55" y="274" text-anchor="middle" fill="#c0b8b0" font-size="8" font-weight="600" font-family="Inter,sans-serif">Sci-Fi · 2hr</text>
+
+            <rect x="98" y="192" width="70" height="90" rx="6" fill="#141a1e" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
+            <rect x="98" y="192" width="70" height="55" rx="6" fill="rgba(60,60,110,0.4)"/>
+            <text x="133" y="224" text-anchor="middle" fill="rgba(100,100,200,0.7)" font-size="14" font-family="Inter,sans-serif">🎬</text>
+            <text x="133" y="263" text-anchor="middle" fill="#FF9500" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">RE-EXPLORE</text>
+            <text x="133" y="274" text-anchor="middle" fill="#c0b8b0" font-size="8" font-weight="600" font-family="Inter,sans-serif">Action · 1.8hr</text>
+
+            <rect x="176" y="192" width="70" height="90" rx="6" fill="#141a1e" stroke="rgba(255,107,0,0.15)" stroke-width="1"/>
+            <rect x="176" y="192" width="70" height="55" rx="6" fill="rgba(65,55,100,0.4)"/>
+            <text x="211" y="224" text-anchor="middle" fill="rgba(150,100,200,0.7)" font-size="14" font-family="Inter,sans-serif">🎬</text>
+            <text x="211" y="263" text-anchor="middle" fill="#FFB347" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">TRENDING</text>
+            <text x="211" y="274" text-anchor="middle" fill="#c0b8b0" font-size="8" font-weight="600" font-family="Inter,sans-serif">Thriller · 2hr</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <p class="mockup-caption">Fig 2. Before vs After — Proposed AI Picks Redesign</p>
+
+  <!-- TIERED LOGIC EXPLANATION -->
+  <div class="reveal" style="margin-bottom:2rem;">
+    <div class="table-wrap">
+      <table class="pm-table">
+        <thead><tr><th>Tier</th><th>Logic</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span style="color:var(--orange2);font-weight:700;">Picks 1–5</span></td>
+            <td>Genre with highest commitment (max time spent + highest completion + minimal skip)</td>
+            <td>Highest probability of user starting AND finishing. Drives Netflix's core engagement metric.</td>
+          </tr>
+          <tr>
+            <td><span style="color:#fbbf24;font-weight:700;">Picks 6–10</span></td>
+            <td>Genres explored with notable skip behaviour — worth re-engaging with better content</td>
+            <td>Re-engagement play. Better content in a familiar genre can convert a previous abandonment.</td>
+          </tr>
+          <tr>
+            <td><span style="color:#a3a3a3;font-weight:700;">Picks 11+</span></td>
+            <td>Regional popularity — discovery and serendipity</td>
+            <td>Adds novelty. Prevents recommendation echo chambers. Surfaces breakout content.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-label">💡 PM Rationale</div>
+    <p>Segregating movies and web series is not just a UI preference — it respects the <strong>commitment contract</strong> a user makes when starting content. A user choosing a 6-season series is signalling very different intent than one choosing a 90-minute film. Mixing them creates cognitive friction and reduces the click-to-watch conversion rate — Netflix's most important top-of-funnel metric.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 4 — NEW FEATURE: FACE SWAP -->
+<div class="wrap">
+  <div class="slabel reveal">Section 04</div>
+  <h2 class="stitle reveal">New AI Feature Idea<br>Face Swap in Clips</h2>
+  <p class="ssub reveal">A Gen AI powered feature to drive virality, deepen engagement, and accelerate new user acquisition through social sharing.</p>
+
+  <div class="two-col reveal" style="margin-bottom:2.5rem;align-items:start;">
+    <div>
+      <div class="mockup-wrap">
+        <svg viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+          <defs>
+            <linearGradient id="faceglow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,107,0,0.2)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <radialGradient id="facecircle" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(255,107,0,0.15)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="400" fill="#0d0808"/>
+          <!-- Step flow -->
+          <text x="240" y="32" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">FACE SWAP · USER FLOW</text>
+
+          <!-- Step 1 -->
+          <rect x="30" y="48" width="120" height="130" rx="12" fill="rgba(255,107,0,0.06)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
+          <circle cx="90" cy="95" r="28" fill="rgba(255,107,0,0.1)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <text x="90" y="102" text-anchor="middle" fill="#FF9500" font-size="22" font-family="Inter,sans-serif">📷</text>
+          <text x="90" y="135" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Upload Photo</text>
+          <text x="90" y="149" text-anchor="middle" fill="#7a6e66" font-size="8.5" font-family="Inter,sans-serif">User submits selfie</text>
+          <text x="90" y="162" text-anchor="middle" fill="#5a5050" font-size="8" font-family="Inter,sans-serif">Step 1</text>
+
+          <!-- Arrow -->
+          <line x1="152" y1="113" x2="172" y2="113" stroke="#FF9500" stroke-width="1.5" opacity="0.5" marker-end="url(#arr)"/>
+
+          <!-- Step 2 -->
+          <rect x="175" y="48" width="130" height="130" rx="12" fill="rgba(255,107,0,0.06)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
+          <circle cx="240" cy="95" r="28" fill="rgba(255,107,0,0.1)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <text x="240" y="102" text-anchor="middle" fill="#FF9500" font-size="22" font-family="Inter,sans-serif">🎭</text>
+          <text x="240" y="135" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Pick a Scene</text>
+          <text x="240" y="149" text-anchor="middle" fill="#7a6e66" font-size="8.5" font-family="Inter,sans-serif">Choose Netflix Original</text>
+          <text x="240" y="162" text-anchor="middle" fill="#5a5050" font-size="8" font-family="Inter,sans-serif">Step 2</text>
+
+          <!-- Arrow -->
+          <line x1="307" y1="113" x2="327" y2="113" stroke="#FF9500" stroke-width="1.5" opacity="0.5" marker-end="url(#arr)"/>
+
+          <!-- Step 3 -->
+          <rect x="330" y="48" width="120" height="130" rx="12" fill="rgba(255,107,0,0.06)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
+          <circle cx="390" cy="95" r="28" fill="rgba(255,107,0,0.1)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
+          <text x="390" y="102" text-anchor="middle" fill="#FF9500" font-size="22" font-family="Inter,sans-serif">✨</text>
+          <text x="390" y="135" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Gen AI Swap</text>
+          <text x="390" y="149" text-anchor="middle" fill="#7a6e66" font-size="8.5" font-family="Inter,sans-serif">Face replaces actor</text>
+          <text x="390" y="162" text-anchor="middle" fill="#5a5050" font-size="8" font-family="Inter,sans-serif">Step 3</text>
+
+          <!-- Arrow down -->
+          <line x1="240" y1="180" x2="240" y2="200" stroke="#FF9500" stroke-width="1.5" opacity="0.5" marker-end="url(#arr)"/>
+
+          <!-- Result preview -->
+          <rect x="80" y="203" width="320" height="160" rx="14" fill="rgba(255,107,0,0.04)" stroke="rgba(255,107,0,0.2)" stroke-width="1.5"/>
+          <!-- "Clip" preview -->
+          <rect x="100" y="215" width="130" height="130" rx="10" fill="rgba(229,9,20,0.15)" stroke="rgba(229,9,20,0.3)" stroke-width="1"/>
+          <text x="165" y="270" text-anchor="middle" fill="rgba(229,9,20,0.7)" font-size="36" font-family="Inter,sans-serif">🎬</text>
+          <text x="165" y="300" text-anchor="middle" fill="#f0ece8" font-size="10" font-weight="700" font-family="Inter,sans-serif">Your Face Swap Clip</text>
+          <text x="165" y="315" text-anchor="middle" fill="#7a6e66" font-size="8.5" font-family="Inter,sans-serif">Stranger Things · Scene 3</text>
+          <!-- Share buttons -->
+          <rect x="250" y="225" width="130" height="32" rx="8" fill="rgba(24,119,242,0.2)" stroke="rgba(24,119,242,0.4)" stroke-width="1"/>
+          <text x="315" y="245" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="600" font-family="Inter,sans-serif">📲 Share to Instagram</text>
+          <rect x="250" y="265" width="130" height="32" rx="8" fill="rgba(37,211,102,0.15)" stroke="rgba(37,211,102,0.3)" stroke-width="1"/>
+          <text x="315" y="285" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="600" font-family="Inter,sans-serif">💬 Share to WhatsApp</text>
+          <rect x="250" y="305" width="130" height="32" rx="8" fill="rgba(255,0,0,0.1)" stroke="rgba(255,80,80,0.3)" stroke-width="1"/>
+          <text x="315" y="325" text-anchor="middle" fill="#f87171" font-size="10" font-weight="600" font-family="Inter,sans-serif">▶ Share to YouTube</text>
+          <!-- Viral badge -->
+          <rect x="95" y="330" width="155" height="22" rx="6" fill="rgba(255,107,0,0.1)" stroke="rgba(255,107,0,0.3)" stroke-width="1"/>
+          <text x="172" y="344" text-anchor="middle" fill="#FF9500" font-size="9" font-weight="700" font-family="Inter,sans-serif">🔥 Drives Organic Virality</text>
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:0.88rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">
+        <p style="margin-bottom:1rem;">Users submit their photo, choose a character from a <strong style="color:var(--text);">Netflix Original</strong>, and see themselves performing in a clip instead of the actor.</p>
+        <p>This creates a deeply personal, shareable moment — driving organic reach across Instagram Reels, WhatsApp, and YouTube Shorts.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="dna-card" style="animation:none;">
+          <div class="dna-icon">🚀</div>
+          <div>
+            <h4>Acquisition Engine</h4>
+            <p>Non-subscribers who see shared clips are prompted to sign up to create their own. Turns every share into a funnel entry point.</p>
+          </div>
+        </div>
+        <div class="dna-card" style="animation:none;">
+          <div class="dna-icon">⚖️</div>
+          <div>
+            <h4>Legal-Safe Pilot Strategy</h4>
+            <p>Launch exclusively with Netflix Originals to avoid third-party IP complications. Start with 10–15 titles and iconic scenes. Gate behind login.</p>
+          </div>
+        </div>
+        <div class="dna-card" style="animation:none;">
+          <div class="dna-icon">📈</div>
+          <div>
+            <h4>Stickiness Signal</h4>
+            <p>Users deeply engaged with a character or show are most likely to try face swap — making adoption rates a proxy for content affinity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mockup-caption">Fig 3. Face Swap in Clips — User Flow & Sharing Mechanism</p>
+
+  <!-- METRICS TABLE -->
+  <div class="reveal">
+    <div class="slabel" style="margin-bottom:1rem;">Success Metrics</div>
+    <div class="table-wrap">
+      <table class="pm-table">
+        <thead><tr><th>Metric</th><th>Why It Matters</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;color:var(--text);">Users uploading their photo</td>
+            <td>Measures feature adoption and trust in Netflix's data handling</td>
+            <td><span style="color:#4ade80;font-weight:600;font-size:0.8rem;">Adoption</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:var(--text);">Face-swap clips created</td>
+            <td>Measures engagement depth — did they go beyond curiosity to action?</td>
+            <td><span style="color:#60a5fa;font-weight:600;font-size:0.8rem;">Engagement</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:var(--text);">Direct shares to social media</td>
+            <td>Measures virality and organic reach — the core acquisition mechanism</td>
+            <td><span style="color:#f472b6;font-weight:600;font-size:0.8rem;">Virality</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:var(--text);">Time spent in Clips section</td>
+            <td>Measures feature stickiness — do users keep coming back to create more?</td>
+            <td><span style="color:#fbbf24;font-weight:600;font-size:0.8rem;">Retention</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;color:var(--text);">New sign-ups from shared clips</td>
+            <td>The ultimate acquisition metric — turns social content into subscriber growth</td>
+            <td><span style="color:var(--orange2);font-weight:600;font-size:0.8rem;">Acquisition</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="case-cta">
+  <p class="slabel" style="justify-content:center;margin-bottom:1rem;">More Work</p>
+  <h2>Want to see more?</h2>
+  <p>This is one of several PM assignments and projects in my portfolio.</p>
+  <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+    <a href="index.html#projects" class="btn-o">← Back to Portfolio</a>
+    <a href="mailto:chitranshu031998@gmail.com" class="btn-g">Work With Me →</a>
+  </div>
+</div>
+
+<footer style="text-align:center;padding:2rem;color:var(--muted);font-size:0.75rem;border-top:1px solid var(--border);position:relative;z-index:10;">
+  Chitranshu Gupta · PM Assignment · Eduinx AI PM Batch 8
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(e=>{
+  e.forEach(el=>{ if(el.isIntersecting) el.target.classList.add('on'); });
+},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+els.forEach(el=>obs.observe(el));
+
+/* cursor glow */
+const g=document.createElement('div');
+Object.assign(g.style,{position:'fixed',pointerEvents:'none',zIndex:'9999',width:'280px',height:'280px',borderRadius:'50%',background:'radial-gradient(circle,rgba(255,107,0,0.05) 0%,transparent 70%)',transform:'translate(-50%,-50%)',transition:'left 0.08s,top 0.08s',top:'0',left:'0'});
+document.body.appendChild(g);
+document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});
+</script>
+</body>
+</html>
