@@ -3,810 +3,400 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Saarthi — Chitranshu Gupta</title>
+<title>Saarthi – AI Adoption for India's 50+ | Chitranshu Gupta</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{
-  --bg:#060404;--bg2:#0c0806;--card:rgba(255,255,255,0.04);
-  --border:rgba(255,255,255,0.07);--border-o:rgba(255,107,0,0.25);
-  --orange:#FF6B00;--orange2:#FF9500;--orange3:#FFB347;
-  --teal:#06b6d4;--purple:#a855f7;--green:#4ade80;
-  --text:#f0ece8;--muted:#7a6e66;--white:#fff;
-}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--orange:#FF6B00;--orange2:#FF9500;--dark:#060404;--dark2:#0f0d0c;--dark3:#1a1512;--text:#e8e2dc;--text-muted:#9a8f85;}
+body{background:var(--dark);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;line-height:1.7;}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 3rem;
-  display:flex;justify-content:space-between;align-items:center;
-  background:rgba(6,4,4,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
-.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white);}
-.nav-logo span{background:linear-gradient(135deg,var(--orange),var(--orange3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.nav-back{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color .2s;}
-.nav-back:hover{color:var(--orange2);}
+/* TOP BAR */
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,4,4,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,107,0,0.2);display:flex;align-items:center;justify-content:space-between;padding:0.9rem 2.5rem;}
+.top-bar a{color:var(--orange);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+.top-bar a:hover{color:#fff;}
+.top-bar .cs-title{font-size:0.8rem;color:var(--text-muted);font-style:italic;}
 
-/* ── HERO ── */
-.hero{min-height:70vh;display:flex;align-items:center;padding:9rem 3rem 5rem;position:relative;overflow:hidden;}
-.hero-glow{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 70% 60% at 55% 40%,rgba(6,182,212,0.07) 0%,rgba(255,107,0,0.06) 50%,transparent 75%);}
-.hero-grid{position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,107,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,0.03) 1px,transparent 1px);
-  background-size:55px 55px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);}
-.hero-inner{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;}
-.badge{display:inline-flex;align-items:center;gap:.5rem;
-  background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.3);
-  color:var(--teal);padding:.4rem 1rem;border-radius:100px;
-  font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;}
-.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,7vw,5.5rem);
-  font-weight:700;letter-spacing:-.04em;line-height:.95;color:var(--white);margin-bottom:.6rem;}
-.hero h1 .grad{background:linear-gradient(135deg,var(--orange),var(--orange3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:1rem;color:var(--teal);font-weight:600;letter-spacing:.05em;margin-bottom:1.2rem;font-style:italic;}
-.hero-desc{color:var(--muted);line-height:1.8;font-size:.95rem;max-width:580px;margin-bottom:2rem;}
-.hero-desc strong{color:var(--text);}
-.meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;}
-.meta-item{display:flex;flex-direction:column;gap:.2rem;}
-.meta-lbl{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-.meta-val{font-size:.85rem;font-weight:500;color:var(--text);}
-/* Saarthi logo SVG box */
-.hero-emblem{flex-shrink:0;}
+/* HERO */
+.cs-hero{padding:8rem 3rem 5rem;max-width:880px;margin:0 auto;text-align:center;}
+.cs-tag{display:inline-block;background:rgba(255,107,0,0.12);border:1px solid rgba(255,107,0,0.3);color:var(--orange);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.3rem 1rem;border-radius:20px;margin-bottom:1.2rem;}
+.cs-hero h1{font-size:3rem;font-weight:800;line-height:1.1;margin-bottom:0.6rem;}
+.cs-hero h1 span{color:var(--orange);}
+.cs-tagline{font-size:1.1rem;color:var(--text-muted);margin-bottom:2rem;font-style:italic;}
+.cs-meta{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.cs-meta-item{text-align:center;}
+.cs-meta-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.2rem;}
+.cs-meta-value{font-size:0.9rem;color:var(--orange);font-weight:600;}
 
-/* ── DIVIDER ── */
-.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(255,107,0,.2),transparent);}
+/* CONTENT */
+.cs-body{max-width:820px;margin:0 auto;padding:0 2rem 5rem;}
 
-/* ── WRAP ── */
-.wrap{max-width:1100px;margin:0 auto;padding:5rem 3rem;}
-.slabel{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--orange2);margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem;}
-.slabel::before{content:'';width:20px;height:1px;background:var(--orange);}
-.stitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);
-  font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem;}
-.ssub{color:var(--muted);font-size:.95rem;line-height:1.75;max-width:640px;margin-bottom:3rem;}
+/* Section */
+.cs-section{margin-bottom:3.5rem;}
+.cs-section-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.5rem;}
+.cs-section-label::after{content:'';flex:1;height:1px;background:rgba(255,107,0,0.2);}
+.cs-section h2{font-size:1.7rem;font-weight:700;margin-bottom:1.2rem;}
+.cs-section p{font-size:0.92rem;color:var(--text-muted);margin-bottom:0.9rem;line-height:1.75;}
+.cs-section strong{color:var(--text);}
 
-/* ── TABLE ── */
-.t-wrap{border:1px solid var(--border);border-radius:14px;overflow:hidden;backdrop-filter:blur(12px);margin-bottom:2rem;}
-.pm-table{width:100%;border-collapse:collapse;font-size:.88rem;}
-.pm-table th{text-align:left;padding:.85rem 1.2rem;background:rgba(255,107,0,0.06);
-  color:var(--orange2);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  border-bottom:1px solid var(--border-o);}
-.pm-table td{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);color:var(--text);line-height:1.6;vertical-align:top;}
-.pm-table tr:last-child td{border-bottom:none;}
-.pm-table tr:hover td{background:rgba(255,107,0,.03);}
-.pm-table .hl{color:var(--orange2);font-weight:700;}
+/* Stat strip */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;background:rgba(255,107,0,0.06);border:1px solid rgba(255,107,0,0.15);border-radius:12px;padding:1.5rem;margin:1.5rem 0;}
+.stat-strip .stat{text-align:center;}
+.stat-strip .num{font-size:1.8rem;font-weight:800;color:var(--orange);}
+.stat-strip .lbl{font-size:0.68rem;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.2rem;}
 
-/* ── CARDS ── */
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
-.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;
-  backdrop-filter:blur(12px);transition:all .3s;position:relative;overflow:hidden;}
-.card:hover{border-color:var(--border-o);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.35);}
-.card-accent::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--orange),var(--orange3));}
-.card h4{font-size:.92rem;font-weight:700;color:var(--white);margin-bottom:.4rem;}
-.card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
-.card-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;
-  color:rgba(255,107,0,.15);letter-spacing:-.03em;margin-bottom:.3rem;}
+/* Insight cards */
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
+.insight-card{background:rgba(255,107,0,0.04);border:1px solid rgba(255,107,0,0.15);border-radius:10px;padding:1.2rem;}
+.insight-num{font-size:0.68rem;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;font-weight:700;}
+.insight-title{font-size:0.88rem;font-weight:700;color:#fff;margin-bottom:0.4rem;}
+.insight-text{font-size:0.8rem;color:var(--text-muted);line-height:1.6;}
 
-/* ── INSIGHT CARDS ── */
-.insight-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;
-  backdrop-filter:blur(12px);transition:all .35s;border-left:3px solid var(--orange);}
-.insight-card:hover{border-color:var(--border-o);transform:translateY(-3px);}
-.ic-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--orange2);margin-bottom:.5rem;}
-.ic-title{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.6rem;}
-.ic-body{font-size:.83rem;color:var(--muted);line-height:1.7;}
-.ic-body em{font-style:normal;color:var(--text);}
-.ic-body strong{color:var(--orange3);}
+/* Persona cards */
+.persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.2rem 0;}
+.persona-card{background:var(--dark3);border:1px solid rgba(255,107,0,0.2);border-radius:12px;padding:1.4rem;}
+.persona-card .p-badge{display:inline-block;background:var(--orange);color:#fff;font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:20px;margin-bottom:0.8rem;font-weight:600;}
+.persona-card h3{font-size:1rem;color:#fff;margin-bottom:0.2rem;}
+.persona-card .p-sub{font-size:0.78rem;color:var(--orange);margin-bottom:0.8rem;font-style:italic;}
+.persona-card .p-quote{font-size:0.82rem;color:var(--text-muted);border-left:2px solid var(--orange);padding-left:0.8rem;font-style:italic;margin-bottom:0.8rem;line-height:1.55;}
+.persona-detail{font-size:0.78rem;color:var(--text-muted);line-height:1.6;}
+.persona-detail strong{color:var(--text);}
 
-/* ── PERSONA CARDS ── */
-.persona{background:var(--card);border:1px solid var(--border-o);border-radius:20px;
-  padding:2rem;backdrop-filter:blur(16px);transition:all .35s;position:relative;overflow:hidden;}
-.persona::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--orange),var(--orange3));}
-.persona:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.4);}
-.persona-avatar{width:60px;height:60px;border-radius:50%;border:2px solid var(--border-o);
-  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
-  background:rgba(255,107,0,.08);margin-bottom:1rem;}
-.persona-name{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;
-  color:var(--white);margin-bottom:.2rem;}
-.persona-tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--orange2);margin-bottom:1rem;}
-.persona-quote{font-size:.85rem;font-style:italic;color:var(--muted);line-height:1.7;
-  border-left:2px solid var(--orange);padding-left:1rem;margin-bottom:1.25rem;}
-.persona-detail{display:flex;flex-direction:column;gap:.7rem;}
-.p-row{display:grid;grid-template-columns:90px 1fr;gap:.5rem;font-size:.82rem;}
-.p-key{color:var(--muted);font-weight:600;}
-.p-val{color:var(--text);}
+/* Feature cards */
+.feature-list{display:flex;flex-direction:column;gap:1.2rem;margin:1.2rem 0;}
+.feature-card{background:rgba(255,107,0,0.04);border:1px solid rgba(255,107,0,0.18);border-radius:12px;padding:1.4rem 1.6rem;display:flex;gap:1.2rem;align-items:flex-start;}
+.feature-icon{font-size:2rem;flex-shrink:0;}
+.feature-body h3{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:0.3rem;}
+.feature-body .f-for{font-size:0.72rem;color:var(--orange);margin-bottom:0.6rem;font-style:italic;}
+.feature-body p{font-size:0.82rem;color:var(--text-muted);line-height:1.65;}
 
-/* ── ROUTINE TIMELINE ── */
-.routine{display:flex;flex-direction:column;gap:0;margin-top:1rem;}
-.rt-item{display:grid;grid-template-columns:60px auto 1fr;gap:0 1rem;align-items:start;padding-bottom:.75rem;}
-.rt-time{font-size:.75rem;font-weight:700;color:var(--orange2);padding-top:.1rem;text-align:right;}
-.rt-dot-col{display:flex;flex-direction:column;align-items:center;}
-.rt-dot{width:10px;height:10px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:.2rem;}
-.rt-dot.alert{background:#ff4d4d;box-shadow:0 0 8px rgba(255,77,77,.5);}
-.rt-line{width:1px;flex:1;background:rgba(255,107,0,.2);min-height:20px;}
-.rt-text{font-size:.82rem;color:var(--muted);line-height:1.5;padding-bottom:.25rem;}
-.rt-text strong{color:var(--text);}
-.rt-text .pill-small{display:inline-block;font-size:.68rem;font-weight:700;
-  background:rgba(255,77,77,.1);color:#ff6b6b;border:1px solid rgba(255,77,77,.2);
-  padding:.1rem .5rem;border-radius:100px;margin-left:.4rem;}
+/* Barrier table */
+.barrier-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:0.82rem;}
+.barrier-table th{text-align:left;padding:0.7rem 1rem;background:rgba(255,107,0,0.1);color:var(--orange);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+.barrier-table td{padding:0.75rem 1rem;border-bottom:1px solid rgba(255,107,0,0.08);color:var(--text-muted);vertical-align:top;}
+.barrier-table td:first-child{color:var(--text);font-weight:600;width:35%;}
+.barrier-table tr:last-child td{border-bottom:none;}
 
-/* ── FEATURE CARDS ── */
-.feat{background:var(--card);border:1px solid var(--border);border-radius:20px;
-  padding:2rem;backdrop-filter:blur(16px);transition:all .35s;position:relative;overflow:hidden;}
-.feat::after{content:'';position:absolute;top:-80px;right:-80px;width:200px;height:200px;
-  background:radial-gradient(circle,rgba(255,107,0,.07) 0%,transparent 70%);pointer-events:none;}
-.feat:hover{border-color:var(--border-o);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
-.feat-icon{font-size:2rem;margin-bottom:1rem;}
-.feat-title{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;
-  color:var(--white);margin-bottom:.3rem;}
-.feat-for{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--orange2);margin-bottom:.85rem;}
-.feat-desc{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;}
-.feat-steps{display:flex;flex-direction:column;gap:.5rem;}
-.feat-step{display:flex;gap:.75rem;align-items:flex-start;font-size:.8rem;color:var(--muted);}
-.step-dot{width:20px;height:20px;border-radius:50%;background:rgba(255,107,0,.12);
-  border:1px solid rgba(255,107,0,.25);flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.65rem;font-weight:700;color:var(--orange2);}
+/* JTBD block */
+.jtbd-block{background:rgba(255,107,0,0.06);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:1rem 1.2rem;margin:0.8rem 0;font-size:0.85rem;color:var(--text-muted);font-style:italic;line-height:1.65;}
 
-/* ── JTBD / HMW ── */
-.jtbd{background:rgba(255,107,0,.04);border:1px solid var(--border-o);border-radius:14px;
-  padding:1.5rem 1.75rem;margin-bottom:1rem;}
-.jtbd-lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--orange2);margin-bottom:.6rem;}
-.jtbd p{font-size:.9rem;color:var(--text);line-height:1.8;}
-.jtbd p em{font-style:italic;color:var(--muted);}
-.jtbd p strong{color:var(--orange3);}
+/* AI Decision table */
+.ai-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:0.82rem;}
+.ai-table th{text-align:left;padding:0.6rem 0.9rem;background:rgba(255,107,0,0.1);color:var(--orange);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+.ai-table td{padding:0.65rem 0.9rem;border-bottom:1px solid rgba(255,107,0,0.08);color:var(--text-muted);vertical-align:top;}
+.ai-table tr:last-child td{border-bottom:none;}
+.ai-table td:first-child{color:var(--text);font-weight:600;}
 
-/* ── BARRIER TABLE ── */
-.barrier-row{display:grid;grid-template-columns:1fr 1fr;gap:0;
-  border-bottom:1px solid var(--border);padding:1rem 1.25rem;transition:background .2s;}
-.barrier-row:last-child{border-bottom:none;}
-.barrier-row:hover{background:rgba(255,107,0,.03);}
-.barrier-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;
-  font-weight:700;color:var(--text);}
-.barrier-icon{font-size:1rem;}
-.barrier-solution{font-size:.82rem;color:var(--muted);line-height:1.6;}
-.barrier-solution strong{color:var(--orange3);}
+/* Closing */
+.cs-closing{background:rgba(255,107,0,0.06);border:1px solid rgba(255,107,0,0.2);border-radius:14px;padding:2.5rem;text-align:center;margin-top:3rem;}
+.cs-closing h2{font-size:1.6rem;margin-bottom:0.8rem;}
+.cs-closing p{color:var(--text-muted);font-size:0.92rem;max-width:500px;margin:0 auto 0.5rem;}
+.cs-closing .highlight{font-size:1.1rem;color:var(--orange);font-weight:700;margin:1rem 0;}
 
-/* ── FLYWHEEL SVG BOX ── */
-.fw-wrap{border:1px solid var(--border-o);border-radius:20px;overflow:hidden;
-  box-shadow:0 20px 60px rgba(0,0,0,.4);margin-bottom:1.5rem;}
-
-/* ── AI STRATEGY TABLE ── */
-.ai-strat{border:1px solid var(--border);border-radius:14px;overflow:hidden;backdrop-filter:blur(12px);}
-.ai-strat-row{display:grid;grid-template-columns:40px 180px 180px 1fr;gap:0;
-  border-bottom:1px solid var(--border);align-items:stretch;}
-.ai-strat-row:last-child{border-bottom:none;}
-.ai-strat-row.header{background:rgba(255,107,0,.06);}
-.ai-cell{padding:.9rem 1rem;font-size:.82rem;border-right:1px solid var(--border);}
-.ai-cell:last-child{border-right:none;}
-.ai-cell.q{color:var(--orange2);font-weight:700;font-size:.75rem;}
-.ai-cell.header-text{color:var(--orange2);font-weight:700;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;}
-.ai-cell.decision{color:var(--white);font-weight:700;}
-.ai-cell.why{color:var(--muted);line-height:1.6;}
-.chosen-pill{display:inline-flex;align-items:center;gap:.3rem;
-  background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);
-  color:var(--green);padding:.15rem .6rem;border-radius:100px;
-  font-size:.72rem;font-weight:700;}
-
-/* ── STAT HERO BOX ── */
-.stat-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3rem;}
-.stat-h{background:var(--card);border:1px solid var(--border);border-radius:14px;
-  padding:1.25rem;text-align:center;backdrop-filter:blur(12px);transition:all .3s;}
-.stat-h:hover{border-color:var(--border-o);transform:translateY(-2px);}
-.stat-hv{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;
-  background:linear-gradient(135deg,var(--orange2),var(--orange3));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.stat-hl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.25rem;}
-
-/* ── INSIGHT QUOTE BOX ── */
-.quote-box{background:rgba(255,107,0,.05);border:1px solid var(--border-o);border-radius:16px;
-  padding:2rem;text-align:center;margin-bottom:3rem;}
-.quote-box p{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;
-  color:var(--white);line-height:1.6;}
-.quote-box p em{font-style:italic;color:var(--orange3);}
-.quote-box .qt-sub{font-size:.8rem;color:var(--muted);margin-top:.75rem;font-weight:400;}
-
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
-.reveal.on{opacity:1;transform:translateY(0);}
-.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
-
-/* ── CTA ── */
-.cta-section{text-align:center;padding:5rem 3rem;border-top:1px solid var(--border);}
-.btn-o{background:linear-gradient(135deg,var(--orange),var(--orange2));color:white;
-  padding:.85rem 2rem;border-radius:100px;font-weight:600;font-size:.9rem;
-  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
-  box-shadow:0 4px 25px rgba(255,107,0,.3);transition:all .3s;}
-.btn-o:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(255,107,0,.5);}
-.btn-g{color:var(--text);padding:.85rem 2rem;border-radius:100px;font-weight:600;
-  font-size:.9rem;text-decoration:none;border:1px solid var(--border-o);
-  transition:all .3s;display:inline-flex;align-items:center;gap:.5rem;}
-.btn-g:hover{border-color:var(--orange);color:var(--orange2);}
-
-footer{text-align:center;padding:2rem;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
-
-@media(max-width:900px){
-  nav{padding:1rem 1.5rem;}
-  .hero-inner{grid-template-columns:1fr;}
-  .hero-emblem{display:none;}
-  .grid-2,.grid-3{grid-template-columns:1fr;}
-  .stat-hero{grid-template-columns:repeat(2,1fr);}
-  .ai-strat-row{grid-template-columns:1fr;}
-  .barrier-row{grid-template-columns:1fr;}
-  .wrap{padding:4rem 1.5rem;}
+@media(max-width:700px){
+  .cs-hero h1{font-size:2rem;}
+  .stat-strip{grid-template-columns:repeat(2,1fr);}
+  .insights-grid{grid-template-columns:1fr;}
+  .persona-grid{grid-template-columns:1fr;}
+  .feature-card{flex-direction:column;}
+  .cs-body{padding:0 1.2rem 3rem;}
+  .cs-hero{padding:7rem 1.5rem 3rem;}
+  .cs-meta{gap:1.5rem;}
 }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-logo">CG<span>.</span></div>
-  <a href="index.html" class="nav-back">← Back to Portfolio</a>
-</nav>
+<div class="top-bar">
+  <a href="index.html">← Back to Portfolio</a>
+  <span class="cs-title">Saarthi · Human-Centred Design Case Study</span>
+</div>
 
-<!-- ══ HERO ══ -->
-<div class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="badge">🧭 PM Assignment · Human-Centred Design</div>
-      <h1>Saarthi<span class="grad">.</span></h1>
-      <p class="hero-sub">"Your Guide in the Digital World"</p>
-      <p class="hero-desc">
-        A <strong>vernacular-first AI companion</strong> built exclusively for India's 50+ generation.
-        Not a productivity tool — a life companion designed around health, family, loneliness, and daily routine.
-        Built for <strong>Ramesh and Sita</strong>. And the 30 crore more just like them.
-      </p>
-      <div class="meta-row">
-        <div class="meta-item"><span class="meta-lbl">Focus</span><span class="meta-val">AI Adoption · 50+ India</span></div>
-        <div class="meta-item"><span class="meta-lbl">Method</span><span class="meta-val">HCD · JTBD · HMW</span></div>
-        <div class="meta-item"><span class="meta-lbl">Timeline</span><span class="meta-val">May 2026</span></div>
-        <div class="meta-item"><span class="meta-lbl">By</span><span class="meta-val">Chitranshu Gupta</span></div>
-      </div>
+<!-- HERO -->
+<div class="cs-hero">
+  <div class="cs-tag">Human-Centred Design · AI Product Strategy</div>
+  <h1>Saarthi — <span>Your Guide</span><br/>in the Digital World</h1>
+  <p class="cs-tagline">AI Adoption Among People Aged 50+ in India</p>
+  <div class="cs-meta">
+    <div class="cs-meta-item">
+      <div class="cs-meta-label">Date</div>
+      <div class="cs-meta-value">May 2026</div>
     </div>
-    <!-- Saarthi emblem -->
-    <div class="hero-emblem">
-      <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="emblemBg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(255,107,0,0.15)"/>
-            <stop offset="100%" stop-color="rgba(6,182,212,0.05)"/>
-          </radialGradient>
-          <linearGradient id="emblemGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FF6B00"/>
-            <stop offset="100%" stop-color="#FFB347"/>
-          </linearGradient>
-        </defs>
-        <!-- Outer ring -->
-        <circle cx="110" cy="110" r="105" fill="url(#emblemBg)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
-        <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,107,0,0.1)" stroke-width="1" stroke-dasharray="4 6"/>
-        <!-- Inner circle -->
-        <circle cx="110" cy="110" r="70" fill="rgba(255,107,0,0.06)" stroke="rgba(255,107,0,0.15)" stroke-width="1"/>
-        <!-- Chariot wheel spokes -->
-        <g stroke="rgba(255,107,0,0.25)" stroke-width="1">
-          <line x1="110" y1="50" x2="110" y2="170"/>
-          <line x1="50" y1="110" x2="170" y2="110"/>
-          <line x1="67" y1="67" x2="153" y2="153"/>
-          <line x1="153" y1="67" x2="67" y2="153"/>
-        </g>
-        <circle cx="110" cy="110" r="10" fill="rgba(255,107,0,0.2)" stroke="rgba(255,107,0,0.4)" stroke-width="1.5"/>
-        <!-- Saarthi text -->
-        <text x="110" y="104" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="url(#emblemGrad)">सारथी</text>
-        <text x="110" y="126" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="13" font-weight="600" fill="#FF9500" letter-spacing="3">SAARTHI</text>
-        <!-- Orbit dots -->
-        <circle cx="110" cy="20" r="4" fill="#FF9500" opacity="0.6"/>
-        <circle cx="200" cy="110" r="3" fill="#FFB347" opacity="0.5"/>
-        <circle cx="110" cy="200" r="4" fill="#FF9500" opacity="0.6"/>
-        <circle cx="20" cy="110" r="3" fill="#FFB347" opacity="0.5"/>
-        <!-- Small stars -->
-        <circle cx="155" cy="45" r="2" fill="rgba(255,179,71,0.7)"/>
-        <circle cx="65" cy="175" r="2" fill="rgba(255,179,71,0.7)"/>
-        <circle cx="175" cy="165" r="1.5" fill="rgba(255,107,0,0.5)"/>
-      </svg>
+    <div class="cs-meta-item">
+      <div class="cs-meta-label">Type</div>
+      <div class="cs-meta-value">0→1 AI Product</div>
+    </div>
+    <div class="cs-meta-item">
+      <div class="cs-meta-label">Framework</div>
+      <div class="cs-meta-value">HCD · JTBD · HMW</div>
+    </div>
+    <div class="cs-meta-item">
+      <div class="cs-meta-label">Target Market</div>
+      <div class="cs-meta-value">30 Crore Indians 50+</div>
     </div>
   </div>
 </div>
 
-<div class="divider"></div>
+<div class="cs-body">
 
-<!-- ══ SEC 1: RESEARCH FOUNDATION ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 01</div>
-  <h2 class="stitle reveal">Research Foundation</h2>
-  <p class="ssub reveal">India's 50+ population is the largest underserved technology market in the world. The data reveals not just scale — but a specific, actionable gap.</p>
+  <!-- 1. Research Foundation -->
+  <div class="cs-section">
+    <div class="cs-section-label">01 · Research Foundation</div>
+    <h2>The Opportunity Nobody Talked About</h2>
+    <p>India's 50+ population is one of the largest underserved markets for technology in the world. The numbers establish both the scale of the opportunity and the depth of the current adoption gap.</p>
 
-  <!-- KEY STATS -->
-  <div class="stat-hero reveal">
-    <div class="stat-h"><div class="stat-hv">30 Cr</div><div class="stat-hl">Indians Aged 50+</div></div>
-    <div class="stat-h"><div class="stat-hv">14.35 Cr</div><div class="stat-hl">Smartphone Owners 50+</div></div>
-    <div class="stat-h"><div class="stat-hv">~3.8 Cr</div><div class="stat-hl">Active Internet Users</div></div>
-    <div class="stat-h" style="border-color:rgba(255,107,0,.3);">
-      <div class="stat-hv" style="background:linear-gradient(135deg,#ff4d4d,var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">&lt;1%</div>
-      <div class="stat-hl">AI Adoption</div>
+    <div class="stat-strip">
+      <div class="stat"><div class="num">30 Cr</div><div class="lbl">Indians 50+</div></div>
+      <div class="stat"><div class="num">14.35 Cr</div><div class="lbl">Smartphone Users 50+</div></div>
+      <div class="stat"><div class="num">3.5–4 Cr</div><div class="lbl">Active Internet Users 50+</div></div>
+      <div class="stat"><div class="num">&lt;1%</div><div class="lbl">AI Adoption 50+</div></div>
+    </div>
+
+    <p>The most revealing data point is not the AI adoption rate. It is the gap between smartphone ownership (<strong>14.35 crore people aged 50+</strong>) and active internet usage (<strong>3.5–3.8 crore</strong>). Only <strong>1 in 4 smartphone owners</strong> in this age group actively uses the internet. This tells us the barrier is not device access — it is something deeper: <strong>comfort, relevance, language, and trust.</strong></p>
+  </div>
+
+  <!-- 2. Discovery -->
+  <div class="cs-section">
+    <div class="cs-section-label">02 · Discovery</div>
+    <h2>Six Insight Statements</h2>
+    <p>Discovery combined quantitative data analysis with behavioural and psychological profiling of the 50+ demographic. Six core barriers emerged.</p>
+
+    <div class="insights-grid">
+      <div class="insight-card">
+        <div class="insight-num">Insight 01</div>
+        <div class="insight-title">Mental Model Mismatch</div>
+        <div class="insight-text">People aged 50+ perceive technology purely as a communication device — the only use case they were ever introduced to. AI tools need to enter through familiar communication contexts, not as entirely new apps to learn.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">Insight 02</div>
+        <div class="insight-title">Emotional Risk Aversion</div>
+        <div class="insight-text">A lifetime of scarcity taught them that mistakes have real consequences for dependents. AI experiences must feel forgiving, reversible, and low-stakes from the very first interaction.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">Insight 03</div>
+        <div class="insight-title">Closed Social Loop</div>
+        <div class="insight-text">Their social circle is a closed loop of similarly-wired peers, and a generational gap prevents children from bridging the knowledge divide. Adoption cannot rely on organic word-of-mouth alone.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">Insight 04</div>
+        <div class="insight-title">Trust Deficit</div>
+        <div class="insight-text">Having witnessed widespread digital fraud, this group has developed blanket distrust of anything unfamiliar on a screen. AI products need visible, repeated trust signals — not just a one-time disclaimer.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">Insight 05</div>
+        <div class="insight-title">Relevance Gap</div>
+        <div class="insight-text">The entire AI ecosystem is architected around professional productivity — irrelevant to a retired person. There is an almost entirely unaddressed market of non-professional use cases: health, loneliness, family, and daily routine.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">Insight 06</div>
+        <div class="insight-title">Language Exclusion</div>
+        <div class="insight-text">India has hundreds of spoken languages that shift every 100 km, and people aged 50+ predominantly think and communicate in their vernacular. An AI that speaks only English is culturally invisible to the majority of this demographic.</div>
+      </div>
     </div>
   </div>
 
-  <!-- FUNNEL VISUAL -->
-  <div class="reveal" style="margin-bottom:2rem;">
-    <div class="fw-wrap">
-      <svg viewBox="0 0 1060 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0a0806;">
-        <defs>
-          <linearGradient id="funnelGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.7"/>
-            <stop offset="100%" stop-color="#FFB347" stop-opacity="0.7"/>
-          </linearGradient>
-          <marker id="farr" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
-            <polygon points="0 0,8 3,0 6" fill="#FF9500" opacity="0.6"/>
-          </marker>
-        </defs>
-        <!-- Labels top -->
-        <text x="130" y="30" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">TOTAL 50+</text>
-        <text x="330" y="30" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">SMARTPHONE</text>
-        <text x="530" y="30" text-anchor="middle" fill="#FF9500" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">ACTIVE INTERNET</text>
-        <text x="730" y="30" text-anchor="middle" fill="#ff4d4d" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">AI ADOPTION</text>
-        <text x="920" y="30" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">OPPORTUNITY</text>
+  <!-- 3. Personas -->
+  <div class="cs-section">
+    <div class="cs-section-label">03 · User Personas</div>
+    <h2>Ramesh &amp; Sita — Built on Secondary Research</h2>
+    <p>These proto-personas were built on secondary research and informed assumptions, designed for validation through 12-question user interviews covering life context, daily routines, family dynamics, technology behaviour, and health.</p>
 
-        <!-- Bar 1: 30 Cr -->
-        <rect x="40" y="50" width="180" height="160" rx="8" fill="rgba(255,107,0,0.15)" stroke="rgba(255,107,0,0.3)" stroke-width="1"/>
-        <text x="130" y="130" text-anchor="middle" fill="#f0ece8" font-size="22" font-weight="700" font-family="Space Grotesk,sans-serif">30 Cr</text>
-        <text x="130" y="150" text-anchor="middle" fill="#7a6e66" font-size="11" font-family="Inter,sans-serif">Indians Aged 50+</text>
-        <text x="130" y="195" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">146 Cr total population</text>
-
-        <line x1="222" y1="130" x2="242" y2="130" stroke="#FF9500" stroke-width="1.5" opacity="0.5" marker-end="url(#farr)"/>
-
-        <!-- Bar 2: 14.35 Cr -->
-        <rect x="245" y="70" width="170" height="130" rx="8" fill="rgba(255,107,0,0.12)" stroke="rgba(255,107,0,0.25)" stroke-width="1"/>
-        <text x="330" y="135" text-anchor="middle" fill="#f0ece8" font-size="18" font-weight="700" font-family="Space Grotesk,sans-serif">14.35 Cr</text>
-        <text x="330" y="152" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Smartphone Owners</text>
-        <text x="330" y="188" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">48% of 50+ population</text>
-
-        <line x1="417" y1="135" x2="437" y2="135" stroke="#FF9500" stroke-width="1.5" opacity="0.5" marker-end="url(#farr)"/>
-
-        <!-- Bar 3: 3.8 Cr -->
-        <rect x="440" y="100" width="180" height="100" rx="8" fill="rgba(255,107,0,0.08)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
-        <text x="530" y="148" text-anchor="middle" fill="#f0ece8" font-size="16" font-weight="700" font-family="Space Grotesk,sans-serif">3.5–3.8 Cr</text>
-        <text x="530" y="164" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Active Internet Users</text>
-        <text x="530" y="190" text-anchor="middle" fill="#ff6b6b" font-size="10" font-weight="600" font-family="Inter,sans-serif">Only 1-in-4 smartphone owners!</text>
-
-        <line x1="622" y1="148" x2="642" y2="148" stroke="#ff4d4d" stroke-width="1.5" opacity="0.5" marker-end="url(#farr)"/>
-
-        <!-- Bar 4: <1% -->
-        <rect x="645" y="140" width="170" height="60" rx="8" fill="rgba(255,77,77,0.08)" stroke="rgba(255,77,77,0.3)" stroke-width="1"/>
-        <text x="730" y="168" text-anchor="middle" fill="#ff4d4d" font-size="15" font-weight="700" font-family="Space Grotesk,sans-serif">&lt;1% AI Use</text>
-        <text x="730" y="184" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Among 3.5Cr active users</text>
-
-        <!-- Opportunity arrow -->
-        <rect x="820" y="55" width="190" height="180" rx="10" fill="rgba(74,222,128,0.05)" stroke="rgba(74,222,128,0.2)" stroke-width="1.5"/>
-        <text x="915" y="125" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700" font-family="Space Grotesk,sans-serif">~3.5 Cr</text>
-        <text x="915" y="143" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="600" font-family="Inter,sans-serif">Active Internet Users</text>
-        <text x="915" y="162" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">with near-zero AI adoption</text>
-        <text x="915" y="215" text-anchor="middle" fill="rgba(74,222,128,0.5)" font-size="24" font-family="Inter,sans-serif">🎯</text>
-        <text x="915" y="228" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="700" letter-spacing="1" font-family="Inter,sans-serif">SAARTHI'S MARKET</text>
-
-        <!-- Bottom note -->
-        <text x="530" y="265" text-anchor="middle" fill="rgba(122,110,102,.6)" font-size="10" font-family="Inter,sans-serif">The barrier is not device access — it is comfort, relevance, language, and trust.</text>
-      </svg>
+    <div class="persona-grid">
+      <div class="persona-card">
+        <span class="p-badge">Primary Persona</span>
+        <h3>Ramesh Sharma, 58</h3>
+        <p class="p-sub">Retired Government Officer · Gurugram · Type 2 Diabetes</p>
+        <p class="p-quote">"I managed a whole department for 30 years. Now I manage the kitchen. But at least I'm still needed."</p>
+        <div class="persona-detail">
+          <strong>Daily window of loneliness:</strong> 1–5 PM<br/>
+          <strong>Tech comfort:</strong> WhatsApp, YouTube — nothing else<br/>
+          <strong>Primary barrier:</strong> Awareness &amp; Relevance, not fear<br/>
+          <strong>Core JTBD:</strong> Feel valuable to his family despite them being too tired for long conversations<br/>
+          <strong>Secondary JTBD:</strong> Discover diabetes-friendly recipes that break the cook's monotony
+        </div>
+      </div>
+      <div class="persona-card">
+        <span class="p-badge" style="background:rgba(255,107,0,0.15);color:var(--orange);border:1px solid rgba(255,107,0,0.3);">Secondary Persona</span>
+        <h3>Sita Devi, 60</h3>
+        <p class="p-sub">Lifelong Homemaker · Solan, HP · Heart Condition</p>
+        <p class="p-quote">"My kids have their own lives. I don't want to disturb them. I'm fine." (She is not entirely fine.)</p>
+        <div class="persona-detail">
+          <strong>Social life:</strong> Active community, WhatsApp, Instagram, Facebook<br/>
+          <strong>Tech comfort:</strong> Photos, Instagram, Facebook, online shopping<br/>
+          <strong>Primary barrier:</strong> Pure Relevance — no one ever showed her what AI could do for her<br/>
+          <strong>Core JTBD:</strong> Children naturally share their day with her — the way they did coming home from school<br/>
+          <strong>Secondary JTBD:</strong> Discover authentic, offbeat travel experiences beyond tourist circuits
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- GENDER/GEO TABLE -->
-  <div class="reveal t-wrap">
-    <table class="pm-table">
-      <thead><tr><th>Segment</th><th>Smartphone Users</th><th>Active Internet %</th><th>Active Internet Users</th></tr></thead>
+  <!-- 4. JTBD -->
+  <div class="cs-section">
+    <div class="cs-section-label">04 · Jobs To Be Done</div>
+    <h2>What They're Actually Hiring a Product For</h2>
+
+    <p><strong>Ramesh — Emotional JTBD</strong></p>
+    <div class="jtbd-block">When my kids come home tired from work and do not have energy for long conversations, I want to still feel like a valuable part of their day, so I can go to sleep feeling like I still matter to this family.</div>
+
+    <p><strong>Ramesh — Functional JTBD</strong></p>
+    <div class="jtbd-block">When my cook prepares the same repetitive meals every day, I want to discover new recipes that are diabetes-friendly and use ingredients I already have at home, so I can enjoy my meals without putting my health at risk.</div>
+
+    <p><strong>Sita — Emotional JTBD</strong></p>
+    <div class="jtbd-block">When my children settle into their evening in their own cities, I want them to naturally think of me and share how their day went — the way they used to as schoolchildren — so I can feel the same closeness and warmth I felt when they were still part of my daily life.</div>
+
+    <p><strong>Sita — Functional JTBD</strong></p>
+    <div class="jtbd-block">When I plan a trip with my friends, I want to discover everything that place has to offer — especially hidden and lesser-known spots — so I can make sure we experience it completely and come back with memories, not regrets.</div>
+  </div>
+
+  <!-- 5. Solution -->
+  <div class="cs-section">
+    <div class="cs-section-label">05 · The Solution</div>
+    <h2>Saarthi — Not a Productivity Tool. A Life Companion.</h2>
+    <p>Saarthi — meaning <em>guide or charioteer</em> in Hindi — is a vernacular-first AI companion built exclusively for the 50+ generation in India. Just as Krishna was Arjuna's Saarthi in the Mahabharata — not the warrior, but the guide who helps navigate the journey — Saarthi does not replace the user's agency. It walks alongside them.</p>
+    <p>Every feature is built around one belief: <strong>the 50+ generation deserves technology designed for their life</strong>, not technology they must adapt their life to fit.</p>
+
+    <div class="feature-list">
+
+      <div class="feature-card">
+        <div class="feature-icon">🍳</div>
+        <div class="feature-body">
+          <h3>AI Cook</h3>
+          <div class="f-for">Ramesh's Primary Tool</div>
+          <p>Ramesh submits his diabetes prescription once. Saarthi analyses dietary restrictions, cross-references kitchen inventory, and generates a new diabetes-friendly recipe every day. Cook Mode then guides the household cook step-by-step in <strong>Hindi via voice</strong> — waiting for confirmation of each step, managing timing automatically. The cook becomes capable without formal training. Ramesh finally eats something new without compromising his health.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <div class="feature-body">
+          <h3>Family Bridge</h3>
+          <div class="f-for">Ramesh's Conversation Tool</div>
+          <p>Saarthi learns from Ramesh's family WhatsApp group — with explicit consent — and identifies what his children have been talking about: a project deadline, a planned trip, something that made them happy or stressed. Before dinner each evening, Saarthi quietly suggests two or three conversation starters. <strong>Ramesh arrives at the dinner table prepared.</strong> He asks Arjun about his presentation. Arjun is moved that his father noticed. Neither side needs to know the AI was involved.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📸</div>
+        <div class="feature-body">
+          <h3>Memory Maker</h3>
+          <div class="f-for">Sita's Connection Tool</div>
+          <p>Sita already takes photographs. She already shares on Instagram. Memory Maker plugs into this existing behaviour. She takes a photo of her morning walk, taps one button — <em>Share with Family (in Hindi)</em>. Saarthi asks: <em>Kya hua aaj? Batao.</em> She speaks for thirty seconds. Saarthi creates a beautiful memory card from her photo and her words. She approves it. It goes to her children. <strong>They receive a glimpse into their mother's world every evening.</strong> They call more naturally. Sita never had to ask.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-body">
+          <h3>Children's Nudge</h3>
+          <div class="f-for">Companion Feature on Kids' Phones</div>
+          <p>On her children's phones, Saarthi runs quietly in the background. It notices when a child has reached home based on daily routine and sends a gentle nudge: <em>It has been four days since you spoke to your mother. She shared a photo from her morning walk today.</em> No alarm. No guilt. Just a quiet moment of awareness. <strong>Sita's phone rings. She did not have to ask for it.</strong></p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <div class="feature-body">
+          <h3>AI Travel Guide</h3>
+          <div class="f-for">Sita's Exploration Tool</div>
+          <p>Sita tells Saarthi in Hindi where she wants to go and when. Saarthi builds an itinerary centred on <strong>authentic, offbeat, and lesser-known experiences</strong> rather than the crowded tourist circuit. It pre-books conveyance, suggests optimal visit timing, and manages all logistics end to end. Sita only shares her preferences. Everything else is handled.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. Why It Works -->
+  <div class="cs-section">
+    <div class="cs-section-label">06 · Design Rationale</div>
+    <h2>How Saarthi Addresses Every Discovery Barrier</h2>
+
+    <table class="barrier-table">
+      <thead>
+        <tr>
+          <th>Barrier (Discovery)</th>
+          <th>How Saarthi Addresses It</th>
+        </tr>
+      </thead>
       <tbody>
-        <tr><td class="hl">Urban Males</td><td>3.0–3.25 Cr</td><td>35–45%</td><td>1.1–1.45 Cr</td></tr>
-        <tr><td class="hl">Urban Females</td><td>2.2–2.5 Cr</td><td>20–25%</td><td>0.45–0.6 Cr</td></tr>
-        <tr><td class="hl">Rural Males</td><td>4.4–4.9 Cr</td><td>18–25%</td><td>0.8–1.2 Cr</td></tr>
-        <tr><td class="hl">Rural Females</td><td>2.4–2.9 Cr</td><td>8–12%</td><td>0.2–0.35 Cr</td></tr>
-        <tr style="background:rgba(255,107,0,.04);">
-          <td><strong style="color:var(--white);">Total</strong></td>
-          <td><strong style="color:var(--white);">~14.35 Cr</strong></td>
-          <td>—</td>
-          <td><strong style="color:var(--white);">~3.5–3.8 Cr</strong></td>
+        <tr>
+          <td>Mental Model Mismatch</td>
+          <td>Saarthi enters through Ramesh's kitchen and Sita's camera — both deeply familiar contexts. No new mental model required.</td>
+        </tr>
+        <tr>
+          <td>Emotional Risk Aversion</td>
+          <td>Nothing is sent or acted upon without explicit approval. Every output is reviewed first. Zero consequences for making a mistake.</td>
+        </tr>
+        <tr>
+          <td>Closed Social Loop</td>
+          <td>Bridges the parent-child gap without requiring either side to dramatically change their behaviour or daily routine.</td>
+        </tr>
+        <tr>
+          <td>Trust Deficit</td>
+          <td>The user initiates every interaction. The AI never acts autonomously. All data stays within the family's own ecosystem.</td>
+        </tr>
+        <tr>
+          <td>Relevance Gap</td>
+          <td>The first AI product designed entirely for retired, non-professional Indians — health, family, travel, and daily life, not work productivity.</td>
+        </tr>
+        <tr>
+          <td>Language Exclusion</td>
+          <td>Entirely vernacular-first. Saarthi speaks Hindi. It speaks the user's language — not the product designer's language.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="quote-box reveal">
-    <p>Only <em>1 in 4 smartphone owners</em> in the 50+ age group actively uses the internet.<br>The barrier is not device access. It is <em>comfort, relevance, language, and trust.</em></p>
-    <p class="qt-sub">Urban personas represent the primary opportunity — retirement as leisure exists predominantly in urban India.</p>
-  </div>
-</div>
+  <!-- 7. AI Strategy -->
+  <div class="cs-section">
+    <div class="cs-section-label">07 · AI Product Strategy</div>
+    <h2>Key Decisions</h2>
 
-<div class="divider"></div>
-
-<!-- ══ SEC 2: DISCOVERY INSIGHTS ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 02</div>
-  <h2 class="stitle reveal">Six Discovery Insights</h2>
-  <p class="ssub reveal">Each insight follows: <em>observation + root cause + design opportunity</em>. These explain why AI adoption has stayed below 1% despite 3.5 crore active internet users.</p>
-
-  <div class="grid-2 reveal">
-    <div class="insight-card">
-      <div class="ic-num">Insight 01 · Mental Model Mismatch</div>
-      <div class="ic-title">Technology = Communication Device</div>
-      <p class="ic-body">People aged 50+ perceive technology purely as a communication device because <em>that's the only use case they were ever introduced to</em>, which means <strong>AI tools need to enter through familiar communication contexts — not as new apps to learn.</strong></p>
-    </div>
-    <div class="insight-card">
-      <div class="ic-num">Insight 02 · Emotional Risk Aversion</div>
-      <div class="ic-title">Mistakes Have Real Consequences</div>
-      <p class="ic-body">This generation avoids experimentation because <em>a lifetime of scarcity taught them that mistakes have real consequences for dependents</em>, which means <strong>AI experiences must feel forgiving, reversible, and low-stakes from the very first interaction.</strong></p>
-    </div>
-    <div class="insight-card">
-      <div class="ic-num">Insight 03 · Closed Social Loop</div>
-      <div class="ic-title">No Trusted Bridge to Technology</div>
-      <p class="ic-body">Their social circle is a closed loop of similarly-wired peers, and <em>a generational gap prevents children from bridging the divide</em>, which means <strong>adoption cannot rely on organic word-of-mouth — it needs a trusted human bridge.</strong></p>
-    </div>
-    <div class="insight-card">
-      <div class="ic-num">Insight 04 · Trust Deficit</div>
-      <div class="ic-title">Blanket Distrust of the Unfamiliar</div>
-      <p class="ic-body">Having witnessed widespread digital fraud, this group developed <em>a blanket distrust of anything unfamiliar on a screen</em>, which means <strong>AI products need visible and repeated trust signals — not just a one-time onboarding disclaimer.</strong></p>
-    </div>
-    <div class="insight-card">
-      <div class="ic-num">Insight 05 · Relevance Gap</div>
-      <div class="ic-title">AI Built for Professionals, Not Retirees</div>
-      <p class="ic-body">The entire AI ecosystem is architected around professional productivity, <em>irrelevant to a retired person</em>, which means <strong>there is an almost entirely unaddressed market of non-professional use cases — health, loneliness, family, and daily routine.</strong></p>
-    </div>
-    <div class="insight-card">
-      <div class="ic-num">Insight 06 · Language Exclusion</div>
-      <div class="ic-title">English is Culturally Invisible to Most</div>
-      <p class="ic-body">India's 50+ population predominantly thinks and communicates in their vernacular, which means <strong>an AI that speaks only English signals it was never built for them — it is culturally invisible to the majority of this demographic.</strong></p>
-    </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ══ SEC 3: PERSONAS ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 03</div>
-  <h2 class="stitle reveal">User Personas</h2>
-  <p class="ssub reveal">Proto-personas built on secondary research and informed assumptions — to be validated through a 12-question user interview guide covering life context, daily routines, family dynamics, and health management.</p>
-
-  <div class="grid-2 reveal">
-    <!-- RAMESH -->
-    <div class="persona">
-      <div class="persona-avatar">👨‍💼</div>
-      <div class="persona-name">Ramesh Sharma</div>
-      <div class="persona-tag">Primary Persona · Urban Male · 58</div>
-      <div class="persona-quote">"I managed a whole department for 30 years. Now I manage the kitchen. But at least I'm still needed."</div>
-      <div class="persona-detail">
-        <div class="p-row"><span class="p-key">Location</span><span class="p-val">Gurugram, Haryana</span></div>
-        <div class="p-row"><span class="p-key">Background</span><span class="p-val">Retired Govt. Officer — 30 yrs of structured service</span></div>
-        <div class="p-row"><span class="p-key">Family</span><span class="p-val">Wife, Son, Daughter-in-Law (both working full-time)</span></div>
-        <div class="p-row"><span class="p-key">Health</span><span class="p-val">Type 2 Diabetes — self-managing for 10 years</span></div>
-        <div class="p-row"><span class="p-key">Barrier</span><span class="p-val" style="color:var(--orange2);">Awareness & Relevance (not fear)</span></div>
-      </div>
-      <!-- ROUTINE -->
-      <div style="margin-top:1.25rem;">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;">Daily Routine</div>
-        <div class="routine">
-          <div class="rt-item"><span class="rt-time">6:00</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text">Wakes up, gets ready for the day</p></div>
-          <div class="rt-item"><span class="rt-time">8:00</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text"><strong>Daily pooja</strong> — 1 hour. Non-negotiable.</p></div>
-          <div class="rt-item"><span class="rt-time">10:00</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text">Fresh vegetable & grocery shopping at local market</p></div>
-          <div class="rt-item"><span class="rt-time">13:00</span><div class="rt-dot-col"><div class="rt-dot alert"></div><div class="rt-line"></div></div><p class="rt-text">TV, rest, idle time.<span class="pill-small">⚠ Loneliness Window</span></p></div>
-          <div class="rt-item"><span class="rt-time">17:00</span><div class="rt-dot-col"><div class="rt-dot"></div></div><p class="rt-text">Kids return. Family time, dinner coordination.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SITA -->
-    <div class="persona">
-      <div class="persona-avatar">👩‍🦳</div>
-      <div class="persona-name">Sita Devi</div>
-      <div class="persona-tag">Secondary Persona · Tier-2 Urban Female · 60</div>
-      <div class="persona-quote">"My kids have their own lives. I don't want to disturb them. I'm fine." <em style="font-size:.78rem;color:rgba(255,107,0,.7);">(She is not entirely fine.)</em></div>
-      <div class="persona-detail">
-        <div class="p-row"><span class="p-key">Location</span><span class="p-val">Solan, Himachal Pradesh (Tier 2)</span></div>
-        <div class="p-row"><span class="p-key">Background</span><span class="p-val">Lifelong homemaker — identity built around family & community</span></div>
-        <div class="p-row"><span class="p-key">Family</span><span class="p-val">Husband (local business), Children in different cities</span></div>
-        <div class="p-row"><span class="p-key">Health</span><span class="p-val">Heart condition + nerve issue — managed quietly</span></div>
-        <div class="p-row"><span class="p-key">Barrier</span><span class="p-val" style="color:var(--orange2);">Pure Relevance — no one has shown her what AI can do</span></div>
-      </div>
-      <div style="margin-top:1.25rem;">
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;">Daily Routine</div>
-        <div class="routine">
-          <div class="rt-item"><span class="rt-time">Morning</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text">Household chores, seeing husband off</p></div>
-          <div class="rt-item"><span class="rt-time">Mid AM</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text">Daily market visit, neighbourhood interactions</p></div>
-          <div class="rt-item"><span class="rt-time">Afternoon</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text">Community meetups, friends, social events — active social life</p></div>
-          <div class="rt-item"><span class="rt-time">Evening</span><div class="rt-dot-col"><div class="rt-dot"></div><div class="rt-line"></div></div><p class="rt-text">Scrolling Instagram & Facebook, clicking & sharing photographs</p></div>
-          <div class="rt-item"><span class="rt-time">Night</span><div class="rt-dot-col"><div class="rt-dot alert"></div></div><p class="rt-text">Waiting for a call that may or may not come.<span class="pill-small">⚠ Emotional Hollow</span></p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ══ SEC 4: JTBD ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 04</div>
-  <h2 class="stitle reveal">Jobs To Be Done</h2>
-  <p class="ssub reveal">Not what features users want — but what outcome they are hiring a product to deliver. Format: <em>When [situation] → I want to [motivation] → So I can [outcome].</em></p>
-
-  <div class="grid-2 reveal">
-    <div>
-      <div style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange2);margin-bottom:1rem;padding-left:.5rem;">Ramesh's Jobs</div>
-      <div class="jtbd">
-        <div class="jtbd-lbl">🫀 Primary JTBD — Emotional</div>
-        <p>When <em>my kids come home tired from work and don't have energy for long conversations,</em> I want to <strong>still feel like a valuable part of their day,</strong> so I can <strong>go to sleep feeling like I still matter to this family.</strong></p>
-      </div>
-      <div class="jtbd">
-        <div class="jtbd-lbl">🍽 Secondary JTBD — Functional</div>
-        <p>When <em>my cook prepares the same repetitive meals every day,</em> I want to <strong>discover new recipes that are diabetes-friendly and use ingredients I already have,</strong> so I can <strong>actually enjoy my meals without risking my health.</strong></p>
-      </div>
-    </div>
-    <div>
-      <div style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange2);margin-bottom:1rem;padding-left:.5rem;">Sita's Jobs</div>
-      <div class="jtbd">
-        <div class="jtbd-lbl">💛 Primary JTBD — Emotional</div>
-        <p>When <em>my children settle into their evening in their own cities,</em> I want them to <strong>naturally think of me and share how their day went — the way they used to as schoolchildren —</strong> so I can <strong>feel the same closeness I felt when they were part of my daily life.</strong></p>
-      </div>
-      <div class="jtbd">
-        <div class="jtbd-lbl">🗺 Secondary JTBD — Functional</div>
-        <p>When <em>I plan a trip with my friends,</em> I want to <strong>discover everything that place has to offer — especially hidden and lesser-known spots —</strong> so I can <strong>make sure we experience it completely and come back with memories, not regrets.</strong></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ══ SEC 5: HMW ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 05</div>
-  <h2 class="stitle reveal">How Might We</h2>
-  <p class="ssub reveal">HMW questions transform JTBD statements into open design challenges — broad enough for creative solutions, constrained enough to stay grounded in real friction.</p>
-  <div class="grid-2 reveal">
-    <div class="card card-accent"><div class="card-num">HMW 1</div><h4>Ramesh · Primary</h4><p>How might we help Ramesh feel genuinely needed and valued by his children during their shared evening time, <strong style="color:var(--text);">despite them coming home exhausted and preoccupied with their own lives?</strong></p></div>
-    <div class="card card-accent"><div class="card-num">HMW 2</div><h4>Ramesh · Secondary</h4><p>How might we help Ramesh discover new, diabetes-friendly meals he would actually enjoy, <strong style="color:var(--text);">despite his cook only knowing the same limited set of recipes?</strong></p></div>
-    <div class="card card-accent"><div class="card-num">HMW 3</div><h4>Sita · Primary</h4><p>How might we help Sita recreate the feeling of her children naturally sharing their day with her — <strong style="color:var(--text);">without her having to ask, and without her children feeling it is an obligation?</strong></p></div>
-    <div class="card card-accent"><div class="card-num">HMW 4</div><h4>Sita · Secondary</h4><p>How might we help Sita discover authentic, offbeat travel experiences, <strong style="color:var(--text);">despite most tour operators defaulting to the same overcrowded tourist spots?</strong></p></div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ══ SEC 6: SOLUTION ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 06</div>
-  <h2 class="stitle reveal">The Solution — Saarthi</h2>
-  <p class="ssub reveal">Just as Krishna was Arjuna's Saarthi — not the warrior, but the guide — Saarthi does not replace the user's agency. It walks alongside them. 5 features. 2 users. Built around life, not work.</p>
-
-  <!-- Design Principles -->
-  <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:3rem;" class="reveal">
-    <span style="background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);color:var(--teal);padding:.35rem .9rem;border-radius:100px;font-size:.78rem;font-weight:700;">🗣 Vernacular First</span>
-    <span style="background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);color:var(--teal);padding:.35rem .9rem;border-radius:100px;font-size:.78rem;font-weight:700;">🎙 Voice First</span>
-    <span style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);color:var(--green);padding:.35rem .9rem;border-radius:100px;font-size:.78rem;font-weight:700;">✅ Consent Based</span>
-    <span style="background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);color:var(--purple);padding:.35rem .9rem;border-radius:100px;font-size:.78rem;font-weight:700;">❤️ Emotionally Intelligent</span>
-    <span style="background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.25);color:var(--orange2);padding:.35rem .9rem;border-radius:100px;font-size:.78rem;font-weight:700;">🔁 Habit Anchored</span>
+    <table class="ai-table">
+      <thead>
+        <tr>
+          <th>Decision</th>
+          <th>Choice</th>
+          <th>Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI Need</td>
+          <td>Yes</td>
+          <td>Natural language understanding, personalisation, and vernacular voice interaction all require AI — no rule-based alternative works here.</td>
+        </tr>
+        <tr>
+          <td>Model Strategy</td>
+          <td>Foundation Models (API)</td>
+          <td>Avoids cost and complexity of fine-tuning; API access to frontier models provides the language and reasoning capabilities needed.</td>
+        </tr>
+        <tr>
+          <td>Context Window</td>
+          <td>Long Summarised</td>
+          <td>The AI needs context about users and their needs across sessions without missing critical details — long summarised strikes the right balance.</td>
+        </tr>
+        <tr>
+          <td>Model Pricing</td>
+          <td>Pay Per Use (API)</td>
+          <td>Scales with adoption; avoids upfront infrastructure cost for an unvalidated market.</td>
+        </tr>
+        <tr>
+          <td>Human in the Loop</td>
+          <td>Pre-Validation</td>
+          <td>Recipe generation, family story creation, and chat tracking all require user consent before action — for privacy, safety, and trust.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="grid-2 reveal" style="margin-bottom:1.5rem;">
-    <!-- Feature 1: AI Cook -->
-    <div class="feat">
-      <div class="feat-icon">🍽</div>
-      <div class="feat-title">AI Cook</div>
-      <div class="feat-for">Ramesh's Primary Tool</div>
-      <p class="feat-desc">Ramesh submits his diabetes prescription once. Saarthi analyses his dietary restrictions, cross-references his kitchen inventory, and suggests a new diabetes-friendly recipe every day — in Hindi, from ingredients already at home.</p>
-      <div class="feat-steps">
-        <div class="feat-step"><div class="step-dot">1</div><span>Upload prescription once → Saarthi reads & stores dietary restrictions</span></div>
-        <div class="feat-step"><div class="step-dot">2</div><span>Saarthi checks kitchen inventory (entered by Ramesh or cook)</span></div>
-        <div class="feat-step"><div class="step-dot">3</div><span>Suggests today's recipe in Hindi → reviews with Ramesh before cooking</span></div>
-        <div class="feat-step"><div class="step-dot">4</div><span>Cook Mode activates → guides cook step-by-step via voice in Hindi</span></div>
-        <div class="feat-step"><div class="step-dot">5</div><span>Cook confirms each step → Saarthi advances timing automatically</span></div>
-      </div>
-    </div>
-    <!-- Feature 2: Family Bridge -->
-    <div class="feat">
-      <div class="feat-icon">🌉</div>
-      <div class="feat-title">Family Bridge</div>
-      <div class="feat-for">Ramesh's Conversation Tool</div>
-      <p class="feat-desc">Saarthi learns from Ramesh's family WhatsApp group — with explicit consent — identifying what his children are dealing with: deadlines, trips, stress. Before dinner, it quietly suggests 2–3 conversation starters to Ramesh.</p>
-      <div class="feat-steps">
-        <div class="feat-step"><div class="step-dot">1</div><span>Family WhatsApp group connected — all members consent</span></div>
-        <div class="feat-step"><div class="step-dot">2</div><span>Saarthi identifies topics from recent messages</span></div>
-        <div class="feat-step"><div class="step-dot">3</div><span>Before dinner: suggests 2–3 natural conversation starters</span></div>
-        <div class="feat-step"><div class="step-dot">4</div><span>Ramesh asks Arjun about his presentation. Arjun feels noticed.</span></div>
-      </div>
-    </div>
+  <!-- Closing -->
+  <div class="cs-closing">
+    <h2>4 Crore Active Internet Users.<br/>Less Than 1% AI Adoption.</h2>
+    <p>Saarthi is not built for everyone.</p>
+    <div class="highlight">It is built for Ramesh and Sita.</div>
+    <p>And there are <strong>30 crore more</strong> just like them.</p>
   </div>
 
-  <div class="grid-2 reveal" style="margin-bottom:1.5rem;">
-    <!-- Feature 3: Memory Maker -->
-    <div class="feat">
-      <div class="feat-icon">📸</div>
-      <div class="feat-title">Memory Maker</div>
-      <div class="feat-for">Sita's Connection Tool</div>
-      <p class="feat-desc">Sita already takes photographs. Memory Maker plugs into this existing behaviour and makes it meaningful — without asking her to change anything about how she lives.</p>
-      <div class="feat-steps">
-        <div class="feat-step"><div class="step-dot">1</div><span>Sita takes a photo of her morning walk as usual</span></div>
-        <div class="feat-step"><div class="step-dot">2</div><span>Taps one button: "Share with Family" (written in Hindi)</span></div>
-        <div class="feat-step"><div class="step-dot">3</div><span>Saarthi asks: "Kya hua aaj? Batao." — she speaks for 30 seconds</span></div>
-        <div class="feat-step"><div class="step-dot">4</div><span>Saarthi creates a beautiful memory card from photo + words</span></div>
-        <div class="feat-step"><div class="step-dot">5</div><span>Shows her the result first → she approves → it goes to her children</span></div>
-      </div>
-    </div>
-    <!-- Feature 4: Children's Nudge -->
-    <div class="feat">
-      <div class="feat-icon">🔔</div>
-      <div class="feat-title">Children's Nudge</div>
-      <div class="feat-for">Companion Feature — Kids' Phones</div>
-      <p class="feat-desc">On her children's phones, Saarthi runs quietly. When it detects a child has reached home, it sends a gentle nudge: <em style="color:var(--orange3);">"It has been four days since you spoke to your mother. She shared a photo from her morning walk today."</em></p>
-      <div class="feat-steps">
-        <div class="feat-step"><div class="step-dot">1</div><span>Detects child has reached home via daily routine pattern</span></div>
-        <div class="feat-step"><div class="step-dot">2</div><span>No alarm. No guilt. A quiet awareness nudge.</span></div>
-        <div class="feat-step"><div class="step-dot">3</div><span>The child calls. Sita's phone rings. She never had to ask.</span></div>
-      </div>
-    </div>
-  </div>
+</div><!-- /cs-body -->
 
-  <!-- Feature 5: Travel Guide (full width) -->
-  <div class="feat reveal" style="border-color:rgba(255,107,0,.25);">
-    <div class="feat-icon">✈️</div>
-    <div class="feat-title">AI Travel Guide</div>
-    <div class="feat-for">Sita's Exploration Tool</div>
-    <p class="feat-desc" style="max-width:700px;">Sita tells Saarthi in Hindi where she wants to go and when. Saarthi builds an itinerary centred on authentic, offbeat, and lesser-known experiences — not the overcrowded tourist circuit. Pre-books conveyance, optimises visit timing, manages logistics end to end. Sita only shares preferences. Everything else is handled.</p>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ══ SEC 7: WHY SAARTHI WORKS ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 07</div>
-  <h2 class="stitle reveal">Why Saarthi Will Drive AI Adoption</h2>
-  <p class="ssub reveal">Saarthi is a direct, deliberate response to each of the six barriers that explain why AI adoption has stayed below 1% despite 4 crore active internet users.</p>
-
-  <div class="reveal" style="border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:3rem;backdrop-filter:blur(12px);">
-    <div class="barrier-row" style="background:rgba(255,107,0,.06);border-bottom:1px solid var(--border-o);">
-      <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);">Barrier (Discovery)</div>
-      <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);">How Saarthi Addresses It</div>
-    </div>
-    <div class="barrier-row"><div class="barrier-tag"><span class="barrier-icon">🧠</span> Mental Model Mismatch</div><div class="barrier-solution">Enters through Ramesh's kitchen and Sita's camera — <strong>both deeply familiar contexts. No new mental model required.</strong></div></div>
-    <div class="barrier-row"><div class="barrier-tag"><span class="barrier-icon">😰</span> Emotional Risk Aversion</div><div class="barrier-solution">Nothing is sent or acted upon without <strong>explicit user approval. Every output is reviewed first. Zero consequences for making a mistake.</strong></div></div>
-    <div class="barrier-row"><div class="barrier-tag"><span class="barrier-icon">🔒</span> Closed Social Loop</div><div class="barrier-solution"><strong>Bridges the parent-child gap</strong> without requiring either side to dramatically change their behaviour or daily routine.</div></div>
-    <div class="barrier-row"><div class="barrier-tag"><span class="barrier-icon">🛡</span> Trust Deficit</div><div class="barrier-solution">The user initiates every interaction. <strong>The AI never acts autonomously. All data stays within the family's own ecosystem.</strong></div></div>
-    <div class="barrier-row"><div class="barrier-tag"><span class="barrier-icon">🎯</span> Relevance Gap</div><div class="barrier-solution"><strong>The first AI product designed entirely for retired, non-professional Indians</strong> — built around health, family, travel, and daily life rather than work productivity.</div></div>
-    <div class="barrier-row"><div class="barrier-tag"><span class="barrier-icon">🗣</span> Language Exclusion</div><div class="barrier-solution"><strong>Entirely vernacular-first.</strong> Saarthi speaks Hindi and regional languages — the product designer's language is irrelevant.</div></div>
-  </div>
-
-  <!-- ADOPTION FLYWHEEL -->
-  <div class="slabel reveal">The Adoption Flywheel</div>
-  <div class="fw-wrap reveal">
-    <svg viewBox="0 0 1060 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0a0806;">
-      <defs>
-        <linearGradient id="fw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#FFB347"/></linearGradient>
-        <marker id="farr2" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
-          <polygon points="0 0,8 3,0 6" fill="#FF9500" opacity="0.7"/>
-        </marker>
-      </defs>
-      <!-- Central label -->
-      <text x="530" y="35" text-anchor="middle" fill="#FF9500" font-size="11" font-weight="700" letter-spacing="2" font-family="Inter,sans-serif">SAARTHI ADOPTION FLYWHEEL — ANCHORED IN EXISTING HABITS</text>
-
-      <!-- Existing habits box -->
-      <rect x="380" y="55" width="300" height="70" rx="12" fill="rgba(255,107,0,0.1)" stroke="rgba(255,107,0,0.3)" stroke-width="1.5"/>
-      <text x="530" y="83" text-anchor="middle" fill="#f0ece8" font-size="12" font-weight="700" font-family="Inter,sans-serif">Existing Habits</text>
-      <text x="530" y="100" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Ramesh: WhatsApp + YouTube · Sita: Instagram + Camera</text>
-      <text x="530" y="114" text-anchor="middle" fill="#FF9500" font-size="9" font-weight="600" font-family="Inter,sans-serif">Saarthi enters here — never asks for new habits</text>
-
-      <!-- Arrow down -->
-      <line x1="530" y1="127" x2="530" y2="147" stroke="#FF9500" stroke-width="1.5" opacity="0.6" marker-end="url(#farr2)"/>
-
-      <!-- Immediate value -->
-      <rect x="340" y="148" width="380" height="55" rx="10" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.25)" stroke-width="1"/>
-      <text x="530" y="172" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700" font-family="Inter,sans-serif">Immediate Emotional Value</text>
-      <text x="530" y="188" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">First interaction delivers something personally meaningful — no learning curve</text>
-
-      <!-- Arrow down -->
-      <line x1="530" y1="205" x2="530" y2="225" stroke="#FF9500" stroke-width="1.5" opacity="0.6" marker-end="url(#farr2)"/>
-
-      <!-- Daily habit loop -->
-      <rect x="350" y="226" width="360" height="55" rx="10" fill="rgba(255,107,0,0.07)" stroke="rgba(255,107,0,0.2)" stroke-width="1"/>
-      <text x="530" y="251" text-anchor="middle" fill="#f0ece8" font-size="12" font-weight="700" font-family="Inter,sans-serif">Daily Habit Loop Forms</text>
-      <text x="530" y="267" text-anchor="middle" fill="#7a6e66" font-size="10" font-family="Inter,sans-serif">Recipe every morning. Memory card every evening. Nudge for kids.</text>
-
-      <!-- Word of mouth branches -->
-      <!-- Left: Ramesh branch -->
-      <line x1="350" y1="253" x2="220" y2="310" stroke="#FF9500" stroke-width="1.5" opacity="0.4" marker-end="url(#farr2)"/>
-      <rect x="80" y="310" width="280" height="55" rx="10" fill="rgba(255,107,0,0.05)" stroke="rgba(255,107,0,0.15)" stroke-width="1"/>
-      <text x="220" y="336" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">Ramesh's Family Discovers Saarthi</text>
-      <text x="220" y="352" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">"Who gave you this new recipe?" → Son downloads Saarthi</text>
-
-      <!-- Right: Sita branch -->
-      <line x1="710" y1="253" x2="840" y2="310" stroke="#FF9500" stroke-width="1.5" opacity="0.4" marker-end="url(#farr2)"/>
-      <rect x="700" y="310" width="300" height="55" rx="10" fill="rgba(255,107,0,0.05)" stroke="rgba(255,107,0,0.15)" stroke-width="1"/>
-      <text x="850" y="336" text-anchor="middle" fill="#f0ece8" font-size="11" font-weight="700" font-family="Inter,sans-serif">Sita's Friends Want It Too</text>
-      <text x="850" y="352" text-anchor="middle" fill="#7a6e66" font-size="9.5" font-family="Inter,sans-serif">"How did you make that memory card?" → Peer adoption</text>
-
-      <!-- Bottom note -->
-      <text x="530" y="375" text-anchor="middle" fill="rgba(255,107,0,0.4)" font-size="10" font-family="Inter,sans-serif">Adoption spreads through the most trusted channel this demographic has: people exactly like them.</text>
-    </svg>
-  </div>
-
-  <div class="quote-box reveal">
-    <p><em>4 crore active internet users. Less than 1% AI adoption.</em><br>Saarthi is not built for everyone. It is built for Ramesh and Sita.<br>And there are <em>30 crore more just like them.</em></p>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- ══ SEC 8: AI PRODUCT STRATEGY ══ -->
-<div class="wrap">
-  <div class="slabel reveal">Section 08</div>
-  <h2 class="stitle reveal">AI Product Strategy Decisions</h2>
-  <p class="ssub reveal">Key architectural decisions that shape how Saarthi's AI is built, deployed, and experienced — with rationale for each.</p>
-
-  <div class="ai-strat reveal">
-    <div class="ai-strat-row header">
-      <div class="ai-cell header-text">#</div>
-      <div class="ai-cell header-text">Question</div>
-      <div class="ai-cell header-text">Decision</div>
-      <div class="ai-cell header-text">Why</div>
-    </div>
-    <div class="ai-strat-row">
-      <div class="ai-cell q">Q1</div>
-      <div class="ai-cell" style="font-weight:600;color:var(--text);">AI Needed?</div>
-      <div class="ai-cell decision"><span class="chosen-pill">✅ Yes</span></div>
-      <div class="ai-cell why">Personalisation at the level required (dietary constraints, family dynamics, language preference) cannot be achieved through rule-based systems. AI is essential for contextual understanding.</div>
-    </div>
-    <div class="ai-strat-row">
-      <div class="ai-cell q">Q2</div>
-      <div class="ai-cell" style="font-weight:600;color:var(--text);">Model Strategy</div>
-      <div class="ai-cell decision"><span class="chosen-pill">Foundation Model (API)</span></div>
-      <div class="ai-cell why">Fine-tuning requires large labelled datasets we don't have at this stage. Foundation models (via API) give us state-of-the-art language understanding, multilingual capability, and fast iteration — all critical for a 0→1 product.</div>
-    </div>
-    <div class="ai-strat-row">
-      <div class="ai-cell q">Q3</div>
-      <div class="ai-cell" style="font-weight:600;color:var(--text);">Context Window</div>
-      <div class="ai-cell decision"><span class="chosen-pill">Long · Summarised</span></div>
-      <div class="ai-cell why">Saarthi needs to remember Ramesh's prescription, dietary history, family context, and Sita's photo habits across sessions. Long summarised context ensures the AI has what it needs without losing critical user details between conversations.</div>
-    </div>
-    <div class="ai-strat-row">
-      <div class="ai-cell q">Q4</div>
-      <div class="ai-cell" style="font-weight:600;color:var(--text);">Model Pricing</div>
-      <div class="ai-cell decision"><span class="chosen-pill">Pay per Use (API)</span></div>
-      <div class="ai-cell why">At this stage, batch processing doesn't fit the real-time conversational nature of the product. Pay-per-use keeps costs variable and tied to actual user engagement, which is ideal for an early-stage product building toward product-market fit.</div>
-    </div>
-    <div class="ai-strat-row">
-      <div class="ai-cell q">Q5</div>
-      <div class="ai-cell" style="font-weight:600;color:var(--text);">Human in the Loop</div>
-      <div class="ai-cell decision"><span class="chosen-pill">Pre-Validation</span></div>
-      <div class="ai-cell why">Recipe suggestions, ingredient lists, story creation, and family chat tracking all require user consent before any action is taken. This is both a trust design decision (Insight 04: Trust Deficit) and a privacy/security requirement. The AI proposes — the user approves — then action happens.</div>
-    </div>
-  </div>
-</div>
-
-<div class="divider"></div>
-
-<!-- CTA -->
-<div class="cta-section">
-  <p class="slabel" style="justify-content:center;margin-bottom:1rem;">More Work</p>
-  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:1rem;">Want to see more?</h2>
-  <p style="color:var(--muted);margin-bottom:2rem;font-size:.95rem;">Saarthi is one of several PM assignments and projects in my portfolio.</p>
-  <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
-    <a href="index.html#projects" class="btn-o">← Back to Portfolio</a>
-    <a href="mailto:chitranshu031998@gmail.com" class="btn-g">Work With Me →</a>
-  </div>
-</div>
-
-<footer>Chitranshu Gupta · PM Assignment · Human-Centred Design · May 2026</footer>
-
-<script>
-const obs = new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on');});},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-const g=document.createElement('div');
-Object.assign(g.style,{position:'fixed',pointerEvents:'none',zIndex:'9999',width:'280px',height:'280px',borderRadius:'50%',background:'radial-gradient(circle,rgba(255,107,0,0.05) 0%,transparent 70%)',transform:'translate(-50%,-50%)',transition:'left .08s,top .08s',top:'0',left:'0'});
-document.body.appendChild(g);
-document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';});
-</script>
 </body>
 </html>
